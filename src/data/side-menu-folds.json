@@ -1,0 +1,143 @@
+{
+  "author": "UnfocusedDrive",
+  "title": "Side menu folds",
+  "url": "",
+  "elements": [
+    {
+      "displayName": "scene",
+      "classes": [
+        "fold-scene"
+      ],
+      "elements": [
+        {
+          "displayName": "stage",
+          "classes": [
+            "fold-stage"
+          ],
+          "elements": [
+            {
+              "displayName": "top bar",
+              "classes": [
+                "fold-bar"
+              ],
+              "elements": [
+                {
+                  "displayName": "menu button",
+                  "classes": [
+                    "fold-burger"
+                  ]
+                }
+              ]
+            },
+            {
+              "displayName": "shell",
+              "classes": [
+                "fold-shell"
+              ],
+              "elements": [
+                {
+                  "displayName": "menu column",
+                  "classes": [
+                    "fold-menu-column"
+                  ],
+                  "elements": [
+                    {
+                      "displayName": "menu",
+                      "classes": [
+                        "fold-menu"
+                      ],
+                      "elements": [
+                        {
+                          "displayName": "menu row 1",
+                          "classes": [
+                            "fold-menu-row",
+                            "fold-menu-row-current"
+                          ]
+                        },
+                        {
+                          "displayName": "menu row 2",
+                          "classes": [
+                            "fold-menu-row"
+                          ]
+                        },
+                        {
+                          "displayName": "menu row 3",
+                          "classes": [
+                            "fold-menu-row"
+                          ]
+                        },
+                        {
+                          "displayName": "menu row 4",
+                          "classes": [
+                            "fold-menu-row"
+                          ]
+                        },
+                        {
+                          "displayName": "menu row 5",
+                          "classes": [
+                            "fold-menu-row"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "displayName": "content",
+                  "classes": [
+                    "fold-content"
+                  ],
+                  "elements": [
+                    {
+                      "displayName": "card 1",
+                      "classes": [
+                        "fold-card"
+                      ]
+                    },
+                    {
+                      "displayName": "card 2",
+                      "classes": [
+                        "fold-card"
+                      ]
+                    },
+                    {
+                      "displayName": "card 3",
+                      "classes": [
+                        "fold-card"
+                      ]
+                    },
+                    {
+                      "displayName": "card 4",
+                      "classes": [
+                        "fold-card"
+                      ]
+                    },
+                    {
+                      "displayName": "card 5",
+                      "classes": [
+                        "fold-card"
+                      ]
+                    },
+                    {
+                      "displayName": "card 6",
+                      "classes": [
+                        "fold-card"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "note",
+          "classes": [
+            "fold-note"
+          ]
+        }
+      ]
+    }
+  ],
+  "css": "/* The side menu folds away (WordMe.sh, App.css: .dp-shell, .dp-app--navHidden).\n   Timing: 180 ms each way. Curve: ease. What moves: the page's first grid column,\n   280px to 0 there (140px to 0 here); the content takes the room.\n   Rule: close the column, not the menu. The menu keeps its own width inside it, so\n   it slides shut and its words never squeeze.\n   One loop is 3.6 s: open, fold at 0.9 s (25% to 30%), stay shut, unfold at 2.52 s\n   (70% to 75%), open. */\n.fold-scene {\n  width: 480px;\n  max-width: 90vw;\n  border-radius: 12px;\n  background: #ffffff;\n  box-shadow: 0 8px 24px rgba(15, 18, 28, 0.2);\n  overflow: hidden;\n}\n.fold-stage {\n  position: relative;\n  height: 300px;\n  background: #f3f4f6;\n  overflow: hidden;\n}\n.fold-note {\n  padding: 12px 16px;\n  border-top: 1px solid #dfe2e8;\n  color: #5b6272;\n  font-size: 12px;\n  line-height: 16px;\n}\n.fold-note::before {\n  content: \"180 ms each way, ease, on grid-template-columns\";\n  display: block;\n  margin-bottom: 4px;\n  color: #1f2430;\n  font-weight: 600;\n}\n.fold-note::after {\n  content: \"Close the column, not the menu: the menu keeps its own width, so it slides shut and its words never squeeze.\";\n}\n.fold-bar {\n  position: relative;\n  height: 40px;\n  box-sizing: border-box;\n  border-bottom: 1px solid #dfe2e8;\n  background: #ffffff;\n}\n.fold-burger {\n  position: absolute;\n  left: 16px;\n  top: 13px;\n  width: 16px;\n  height: 2px;\n  border-radius: 1px;\n  background: #4f6bed;\n  box-shadow: 0 6px 0 #4f6bed, 0 12px 0 #4f6bed;\n}\n.fold-shell {\n  display: grid;\n  grid-template-columns: 140px minmax(0, 1fr);\n  height: 260px;\n  animation: fold-shell-columns 3.6s linear infinite;\n}\n.fold-menu-column {\n  min-width: 0;\n  overflow: hidden;\n  background: #ffffff;\n}\n.fold-menu {\n  width: 140px;\n  height: 100%;\n  box-sizing: border-box;\n  padding: 16px 12px;\n  border-right: 1px solid #dfe2e8;\n}\n.fold-menu-row {\n  width: 92px;\n  height: 8px;\n  margin-bottom: 16px;\n  border-radius: 4px;\n  background: #b9bfcb;\n}\n.fold-menu-row-current {\n  background: #4f6bed;\n}\n.fold-content {\n  min-width: 0;\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  grid-auto-rows: 84px;\n  gap: 16px;\n  padding: 24px 16px;\n}\n.fold-card {\n  border: 1px solid #dfe2e8;\n  border-radius: 8px;\n  background: #ffffff;\n}\n@keyframes fold-shell-columns {\n  0% { grid-template-columns: 140px minmax(0, 1fr); }\n  25% { grid-template-columns: 140px minmax(0, 1fr); animation-timing-function: ease; }\n  30% { grid-template-columns: 0px minmax(0, 1fr); }\n  70% { grid-template-columns: 0px minmax(0, 1fr); animation-timing-function: ease; }\n  75% { grid-template-columns: 140px minmax(0, 1fr); }\n  100% { grid-template-columns: 140px minmax(0, 1fr); }\n}\n"
+}
