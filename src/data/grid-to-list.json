@@ -1,0 +1,72 @@
+{
+  "author": "UnfocusedDrive",
+  "title": "Grid to list",
+  "url": "",
+  "elements": [
+    {
+      "displayName": "scene",
+      "classes": [
+        "flow-scene"
+      ],
+      "elements": [
+        {
+          "displayName": "stage",
+          "classes": [
+            "flow-stage"
+          ],
+          "elements": [
+            {
+              "displayName": "card 1",
+              "classes": [
+                "flow-card",
+                "flow-card-1"
+              ]
+            },
+            {
+              "displayName": "card 2",
+              "classes": [
+                "flow-card",
+                "flow-card-2"
+              ]
+            },
+            {
+              "displayName": "card 3",
+              "classes": [
+                "flow-card",
+                "flow-card-3"
+              ]
+            },
+            {
+              "displayName": "card 4",
+              "classes": [
+                "flow-card",
+                "flow-card-4"
+              ]
+            },
+            {
+              "displayName": "card 5",
+              "classes": [
+                "flow-card",
+                "flow-card-5"
+              ]
+            },
+            {
+              "displayName": "card 6",
+              "classes": [
+                "flow-card",
+                "flow-card-6"
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "note",
+          "classes": [
+            "flow-note"
+          ]
+        }
+      ]
+    }
+  ],
+  "css": "/* The notes re-flow from a grid to a list and back (WordMe.sh, App.css:\n   .dp-grid--placed .dp-grid__item; NoteGrid.tsx places every card with a transform).\n   Timing: 200 ms each way. Curve: ease. What moves: each card's transform, from its\n   place in the three columns to its place in one centred column.\n   Rule: every card is placed with a transform, so a new layout is only a new\n   transform and the card slides there. Its width changes at once; only its place\n   is animated.\n   One loop is 4 s: grid, to a list at 1 s (25% to 30%), stay, back at 2.8 s (70% to\n   75%), grid. */\n.flow-scene {\n  width: 480px;\n  max-width: 90vw;\n  border-radius: 12px;\n  background: #ffffff;\n  box-shadow: 0 8px 24px rgba(15, 18, 28, 0.2);\n  overflow: hidden;\n}\n.flow-stage {\n  position: relative;\n  height: 340px;\n  background: #f3f4f6;\n  overflow: hidden;\n}\n.flow-note {\n  padding: 12px 16px;\n  border-top: 1px solid #dfe2e8;\n  color: #5b6272;\n  font-size: 12px;\n  line-height: 16px;\n}\n.flow-note::before {\n  content: \"200 ms each way, ease, on every card's transform\";\n  display: block;\n  margin-bottom: 4px;\n  color: #1f2430;\n  font-weight: 600;\n}\n.flow-note::after {\n  content: \"Every card is placed with a transform, so a new layout is a new transform: the card slides there. Its width changes at once.\";\n}\n.flow-card {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 128px;\n  height: 40px;\n  box-sizing: border-box;\n  border: 1px solid #dfe2e8;\n  border-radius: 8px;\n  background: #ffffff;\n}\n.flow-card::before {\n  content: \"\";\n  position: absolute;\n  left: 12px;\n  top: 12px;\n  width: 56px;\n  height: 6px;\n  border-radius: 3px;\n  background: #b9bfcb;\n}\n.flow-card-1 {\n  transform: translate(32px, 122px);\n  animation: flow-card-1 4s linear infinite;\n}\n.flow-card-2 {\n  transform: translate(176px, 122px);\n  animation: flow-card-2 4s linear infinite;\n}\n.flow-card-3 {\n  transform: translate(320px, 122px);\n  animation: flow-card-3 4s linear infinite;\n}\n.flow-card-4 {\n  transform: translate(32px, 178px);\n  animation: flow-card-4 4s linear infinite;\n}\n.flow-card-5 {\n  transform: translate(176px, 178px);\n  animation: flow-card-5 4s linear infinite;\n}\n.flow-card-6 {\n  transform: translate(320px, 178px);\n  animation: flow-card-6 4s linear infinite;\n}\n@keyframes flow-card-1 {\n  0% { transform: translate(32px, 122px); width: 128px; }\n  24.99% { transform: translate(32px, 122px); width: 128px; }\n  25% { transform: translate(32px, 122px); width: 240px; animation-timing-function: ease; }\n  30% { transform: translate(120px, 30px); width: 240px; }\n  69.99% { transform: translate(120px, 30px); width: 240px; }\n  70% { transform: translate(120px, 30px); width: 128px; animation-timing-function: ease; }\n  75% { transform: translate(32px, 122px); width: 128px; }\n  100% { transform: translate(32px, 122px); width: 128px; }\n}\n@keyframes flow-card-2 {\n  0% { transform: translate(176px, 122px); width: 128px; }\n  24.99% { transform: translate(176px, 122px); width: 128px; }\n  25% { transform: translate(176px, 122px); width: 240px; animation-timing-function: ease; }\n  30% { transform: translate(120px, 78px); width: 240px; }\n  69.99% { transform: translate(120px, 78px); width: 240px; }\n  70% { transform: translate(120px, 78px); width: 128px; animation-timing-function: ease; }\n  75% { transform: translate(176px, 122px); width: 128px; }\n  100% { transform: translate(176px, 122px); width: 128px; }\n}\n@keyframes flow-card-3 {\n  0% { transform: translate(320px, 122px); width: 128px; }\n  24.99% { transform: translate(320px, 122px); width: 128px; }\n  25% { transform: translate(320px, 122px); width: 240px; animation-timing-function: ease; }\n  30% { transform: translate(120px, 126px); width: 240px; }\n  69.99% { transform: translate(120px, 126px); width: 240px; }\n  70% { transform: translate(120px, 126px); width: 128px; animation-timing-function: ease; }\n  75% { transform: translate(320px, 122px); width: 128px; }\n  100% { transform: translate(320px, 122px); width: 128px; }\n}\n@keyframes flow-card-4 {\n  0% { transform: translate(32px, 178px); width: 128px; }\n  24.99% { transform: translate(32px, 178px); width: 128px; }\n  25% { transform: translate(32px, 178px); width: 240px; animation-timing-function: ease; }\n  30% { transform: translate(120px, 174px); width: 240px; }\n  69.99% { transform: translate(120px, 174px); width: 240px; }\n  70% { transform: translate(120px, 174px); width: 128px; animation-timing-function: ease; }\n  75% { transform: translate(32px, 178px); width: 128px; }\n  100% { transform: translate(32px, 178px); width: 128px; }\n}\n@keyframes flow-card-5 {\n  0% { transform: translate(176px, 178px); width: 128px; }\n  24.99% { transform: translate(176px, 178px); width: 128px; }\n  25% { transform: translate(176px, 178px); width: 240px; animation-timing-function: ease; }\n  30% { transform: translate(120px, 222px); width: 240px; }\n  69.99% { transform: translate(120px, 222px); width: 240px; }\n  70% { transform: translate(120px, 222px); width: 128px; animation-timing-function: ease; }\n  75% { transform: translate(176px, 178px); width: 128px; }\n  100% { transform: translate(176px, 178px); width: 128px; }\n}\n@keyframes flow-card-6 {\n  0% { transform: translate(320px, 178px); width: 128px; }\n  24.99% { transform: translate(320px, 178px); width: 128px; }\n  25% { transform: translate(320px, 178px); width: 240px; animation-timing-function: ease; }\n  30% { transform: translate(120px, 270px); width: 240px; }\n  69.99% { transform: translate(120px, 270px); width: 240px; }\n  70% { transform: translate(120px, 270px); width: 128px; animation-timing-function: ease; }\n  75% { transform: translate(320px, 178px); width: 128px; }\n  100% { transform: translate(320px, 178px); width: 128px; }\n}\n"
+}
