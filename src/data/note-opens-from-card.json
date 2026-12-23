@@ -1,0 +1,112 @@
+{
+  "author": "UnfocusedDrive",
+  "title": "Note opens from its card",
+  "url": "",
+  "elements": [
+    {
+      "displayName": "scene",
+      "classes": [
+        "open-scene"
+      ],
+      "elements": [
+        {
+          "displayName": "stage",
+          "classes": [
+            "open-stage"
+          ],
+          "elements": [
+            {
+              "displayName": "card 1",
+              "classes": [
+                "open-card",
+                "open-slot-1"
+              ]
+            },
+            {
+              "displayName": "card 2",
+              "classes": [
+                "open-card",
+                "open-slot-2"
+              ]
+            },
+            {
+              "displayName": "card 3",
+              "classes": [
+                "open-card",
+                "open-slot-3"
+              ]
+            },
+            {
+              "displayName": "card 4 (opens)",
+              "classes": [
+                "open-card",
+                "open-slot-4",
+                "open-source"
+              ]
+            },
+            {
+              "displayName": "card 5",
+              "classes": [
+                "open-card",
+                "open-slot-5"
+              ]
+            },
+            {
+              "displayName": "card 6",
+              "classes": [
+                "open-card",
+                "open-slot-6"
+              ]
+            },
+            {
+              "displayName": "backdrop",
+              "classes": [
+                "open-backdrop"
+              ]
+            },
+            {
+              "displayName": "dialog",
+              "classes": [
+                "open-dialog"
+              ],
+              "elements": [
+                {
+                  "displayName": "title",
+                  "classes": [
+                    "open-dialog-title"
+                  ]
+                },
+                {
+                  "displayName": "line 1",
+                  "classes": [
+                    "open-dialog-line"
+                  ]
+                },
+                {
+                  "displayName": "line 2",
+                  "classes": [
+                    "open-dialog-line"
+                  ]
+                },
+                {
+                  "displayName": "line 3",
+                  "classes": [
+                    "open-dialog-line",
+                    "open-dialog-line-short"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "note",
+          "classes": [
+            "open-note"
+          ]
+        }
+      ]
+    }
+  ],
+  "css": "/* A note opens from its card (WordMe.sh, lib/morph.ts: growFromCard, shrinkToCard).\n   Timing: grows in 280 ms, shrinks back in 200 ms. Curve: cubic-bezier(0.2, 0, 0, 1).\n   The dialog sits at its final place and is drawn over the card: moved there and\n   scaled to its size from the top left corner, then let go (opacity 0.6 to 1 in,\n   1 to 0.4 out).\n   Rule: the dark backdrop fades over the same time and curve as the card. It never\n   snaps to dark.\n   One loop is 4 s: rest, open at 0.8 s (20% to 27%), stay open, close at 2.6 s\n   (65% to 70%), rest. */\n.open-scene {\n  width: 480px;\n  max-width: 90vw;\n  border-radius: 12px;\n  background: #ffffff;\n  box-shadow: 0 8px 24px rgba(15, 18, 28, 0.2);\n  overflow: hidden;\n}\n.open-stage {\n  position: relative;\n  height: 300px;\n  background: #f3f4f6;\n  overflow: hidden;\n}\n.open-note {\n  padding: 12px 16px;\n  border-top: 1px solid #dfe2e8;\n  color: #5b6272;\n  font-size: 12px;\n  line-height: 16px;\n}\n.open-note::before {\n  content: \"280 ms in, 200 ms out, cubic-bezier(0.2, 0, 0, 1)\";\n  display: block;\n  margin-bottom: 4px;\n  color: #1f2430;\n  font-weight: 600;\n}\n.open-note::after {\n  content: \"The backdrop fades in step with the card: same time, same curve. It never snaps to dark.\";\n}\n.open-card {\n  position: absolute;\n  width: 128px;\n  height: 84px;\n  box-sizing: border-box;\n  border: 1px solid #dfe2e8;\n  border-radius: 8px;\n  background: #ffffff;\n}\n.open-card::before {\n  content: \"\";\n  position: absolute;\n  left: 12px;\n  top: 12px;\n  width: 56px;\n  height: 6px;\n  border-radius: 3px;\n  background: #b9bfcb;\n}\n.open-slot-1 {\n  left: 32px;\n  top: 58px;\n}\n.open-slot-2 {\n  left: 176px;\n  top: 58px;\n}\n.open-slot-3 {\n  left: 320px;\n  top: 58px;\n}\n.open-slot-4 {\n  left: 32px;\n  top: 158px;\n}\n.open-slot-5 {\n  left: 176px;\n  top: 158px;\n}\n.open-slot-6 {\n  left: 320px;\n  top: 158px;\n}\n.open-source {\n  border-color: #4f6bed;\n}\n.open-backdrop {\n  position: absolute;\n  top: 0;\n  right: 0;\n  bottom: 0;\n  left: 0;\n  background: rgba(15, 18, 28, 0.55);\n  opacity: 0;\n  animation: open-backdrop-fade 4s linear infinite;\n}\n.open-dialog {\n  position: absolute;\n  left: 100px;\n  top: 50px;\n  width: 280px;\n  height: 200px;\n  box-sizing: border-box;\n  padding: 20px;\n  border-radius: 12px;\n  background: #ffffff;\n  box-shadow: 0 16px 40px rgba(15, 18, 28, 0.3);\n  transform-origin: top left;\n  opacity: 0;\n  animation: open-dialog-morph 4s linear infinite;\n}\n.open-dialog-title {\n  width: 120px;\n  height: 10px;\n  margin-bottom: 16px;\n  border-radius: 5px;\n  background: #8c94a6;\n}\n.open-dialog-line {\n  height: 6px;\n  margin-bottom: 10px;\n  border-radius: 3px;\n  background: #cfd3db;\n}\n.open-dialog-line-short {\n  width: 150px;\n}\n@keyframes open-dialog-morph {\n  0% { transform: translate(-68px, 108px) scale(0.457143, 0.42); opacity: 0; }\n  19.99% { transform: translate(-68px, 108px) scale(0.457143, 0.42); opacity: 0; }\n  20% { transform: translate(-68px, 108px) scale(0.457143, 0.42); opacity: 0.6; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  27% { transform: translate(0px, 0px) scale(1, 1); opacity: 1; }\n  65% { transform: translate(0px, 0px) scale(1, 1); opacity: 1; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  70% { transform: translate(-68px, 108px) scale(0.457143, 0.42); opacity: 0.4; }\n  70.01% { transform: translate(-68px, 108px) scale(0.457143, 0.42); opacity: 0; }\n  100% { transform: translate(-68px, 108px) scale(0.457143, 0.42); opacity: 0; }\n}\n@keyframes open-backdrop-fade {\n  0% { opacity: 0; }\n  20% { opacity: 0; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  27% { opacity: 1; }\n  65% { opacity: 1; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  70% { opacity: 0; }\n  100% { opacity: 0; }\n}\n"
+}
