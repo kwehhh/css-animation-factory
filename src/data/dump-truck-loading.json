@@ -1,7 +1,10 @@
 {
-  "author": "jkantner (adapted)",
+  "author": "Jon Kantner",
   "title": "Dump Truck Loading Animation",
   "url": "https://codepen.io/jkantner/pen/EdBJxy",
+  "authorUrl": "https://codepen.io/jkantner",
+  "adapted": true,
+  "license": "MIT license",
   "classes": {
     "dump-truck-scene": {
       "position": "absolute",

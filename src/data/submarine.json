@@ -2,6 +2,8 @@
   "author": "Alberto Jerez",
   "title": "Submarine with CSS",
   "url": "https://codepen.io/ajerez/pen/EaEEOW",
+  "authorUrl": "https://codepen.io/ajerez",
+  "license": "MIT license",
   "classes": {
     "bubble": {
       "position":"absolute",

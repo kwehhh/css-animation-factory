@@ -1,0 +1,30 @@
+// Credits under the Presets list (PresetCredits.jsx): quiet text, links in the theme's accent.
+.caf-credits {
+  max-width: 280px;
+  margin-top: 16px;
+  padding: 16px;
+  border-top: 1px solid var(--caf-border, var(--nv-border));
+  color: var(--nv-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+
+  a {
+    color: var(--nv-accent);
+    text-decoration: underline;
+  }
+}
+.caf-credits-title {
+  margin: 0 0 8px;
+  color: var(--nv-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+.caf-credits-list {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+
+  li + li { margin-top: 8px; }
+}
+.caf-credits-name { color: var(--nv-text); }
+.caf-credits-ask { margin: 0; }

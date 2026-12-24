@@ -15,6 +15,7 @@ import Layers from './components/Layers.jsx';
 import HistoryPanel from './components/HistoryPanel/HistoryPanel.jsx';
 import PanelResizeHandle from './components/PanelResizeHandle/PanelResizeHandle.jsx';
 import Preview from './components/Preview.jsx';
+import PresetCredits from './components/PresetCredits/PresetCredits.jsx';
 import KeyframeIsland from './components/Timeline/KeyframeIsland.jsx';
 import IsolationBar from './components/IsolationBar/IsolationBar.jsx';
 import TimelinePanel from './components/Timeline/TimelinePanel.jsx';
@@ -1531,6 +1532,7 @@ export default class App extends React.Component {
             items={ menuItems }
             onClick={ this.handleSetPreset }
           />
+          <PresetCredits presets={ this.state.presets } />
 
         </Drawer>
       </div>
