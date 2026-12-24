@@ -1,0 +1,710 @@
+{
+  "author": "UnfocusedDrive",
+  "title": "Floating ghost",
+  "url": "https://design.nurvus.ai/",
+  "elements": [
+    {
+      "displayName": "scene",
+      "classes": [
+        "ghost-scene"
+      ],
+      "elements": [
+        {
+          "displayName": "caption",
+          "tag": "span",
+          "classes": [
+            "ghost-caption"
+          ]
+        },
+        {
+          "displayName": "ghost (floats)",
+          "tag": "svg",
+          "classes": [
+            "ghost-art"
+          ],
+          "attributes": {
+            "viewBox": "0 0 14 16",
+            "width": "84",
+            "height": "96",
+            "shapeRendering": "crispEdges"
+          },
+          "elements": [
+            {
+              "displayName": "sheet",
+              "tag": "g",
+              "classes": [
+                "ghost-sheet"
+              ],
+              "elements": [
+                {
+                  "displayName": "sheet 4,1",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "4",
+                    "y": "1",
+                    "width": "6",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 3,2",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "3",
+                    "y": "2",
+                    "width": "8",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 3,3",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "3",
+                    "y": "3",
+                    "width": "8",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 3,4",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "3",
+                    "y": "4",
+                    "width": "2",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 5,4",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "5",
+                    "y": "4",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 6,4",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "6",
+                    "y": "4",
+                    "width": "2",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 8,4",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "8",
+                    "y": "4",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 9,4",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "9",
+                    "y": "4",
+                    "width": "2",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 3,5",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "3",
+                    "y": "5",
+                    "width": "2",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 5,5",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "5",
+                    "y": "5",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 6,5",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "6",
+                    "y": "5",
+                    "width": "2",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 8,5",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "8",
+                    "y": "5",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 9,5",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "9",
+                    "y": "5",
+                    "width": "2",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 3,6",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "3",
+                    "y": "6",
+                    "width": "8",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 1,7",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "1",
+                    "y": "7",
+                    "width": "5",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 6,7",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "6",
+                    "y": "7",
+                    "width": "2",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 8,7",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "8",
+                    "y": "7",
+                    "width": "5",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 1,8",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "1",
+                    "y": "8",
+                    "width": "5",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 6,8",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "6",
+                    "y": "8",
+                    "width": "2",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 8,8",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "8",
+                    "y": "8",
+                    "width": "5",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 3,9",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "3",
+                    "y": "9",
+                    "width": "8",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 3,10",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "3",
+                    "y": "10",
+                    "width": "8",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 3,11",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "3",
+                    "y": "11",
+                    "width": "8",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 3,12",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "3",
+                    "y": "12",
+                    "width": "9",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 4,13",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "4",
+                    "y": "13",
+                    "width": "9",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "sheet 6,14",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "6",
+                    "y": "14",
+                    "width": "5",
+                    "height": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "displayName": "edge",
+              "tag": "g",
+              "classes": [
+                "ghost-edge"
+              ],
+              "elements": [
+                {
+                  "displayName": "edge 4,0",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "4",
+                    "y": "0",
+                    "width": "6",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 3,1",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "3",
+                    "y": "1",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 10,1",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "10",
+                    "y": "1",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 2,2",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "2",
+                    "y": "2",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 11,2",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "11",
+                    "y": "2",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 2,3",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "2",
+                    "y": "3",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 11,3",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "11",
+                    "y": "3",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 2,4",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "2",
+                    "y": "4",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 11,4",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "11",
+                    "y": "4",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 2,5",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "2",
+                    "y": "5",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 11,5",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "11",
+                    "y": "5",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 1,6",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "1",
+                    "y": "6",
+                    "width": "2",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 11,6",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "11",
+                    "y": "6",
+                    "width": "2",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 0,7",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "0",
+                    "y": "7",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 13,7",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "13",
+                    "y": "7",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 0,8",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "0",
+                    "y": "8",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 13,8",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "13",
+                    "y": "8",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 1,9",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "1",
+                    "y": "9",
+                    "width": "2",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 11,9",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "11",
+                    "y": "9",
+                    "width": "2",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 2,10",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "2",
+                    "y": "10",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 11,10",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "11",
+                    "y": "10",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 2,11",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "2",
+                    "y": "11",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 11,11",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "11",
+                    "y": "11",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 2,12",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "2",
+                    "y": "12",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 12,12",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "12",
+                    "y": "12",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 3,13",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "3",
+                    "y": "13",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 13,13",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "13",
+                    "y": "13",
+                    "width": "1",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 4,14",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "4",
+                    "y": "14",
+                    "width": "2",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 11,14",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "11",
+                    "y": "14",
+                    "width": "2",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "edge 6,15",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "6",
+                    "y": "15",
+                    "width": "5",
+                    "height": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "displayName": "mouth",
+              "tag": "g",
+              "classes": [
+                "ghost-mouth"
+              ],
+              "elements": [
+                {
+                  "displayName": "mouth 6,7",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "6",
+                    "y": "7",
+                    "width": "2",
+                    "height": "1"
+                  }
+                },
+                {
+                  "displayName": "mouth 6,8",
+                  "tag": "rect",
+                  "attributes": {
+                    "x": "6",
+                    "y": "8",
+                    "width": "2",
+                    "height": "1"
+                  }
+                }
+              ]
+            },
+            {
+              "displayName": "eyes (look)",
+              "tag": "g",
+              "classes": [
+                "ghost-look"
+              ],
+              "elements": [
+                {
+                  "displayName": "eyes (blink)",
+                  "tag": "g",
+                  "classes": [
+                    "ghost-blink"
+                  ],
+                  "elements": [
+                    {
+                      "displayName": "eye 5,4",
+                      "tag": "rect",
+                      "attributes": {
+                        "x": "5",
+                        "y": "4",
+                        "width": "1",
+                        "height": "1"
+                      }
+                    },
+                    {
+                      "displayName": "eye 8,4",
+                      "tag": "rect",
+                      "attributes": {
+                        "x": "8",
+                        "y": "4",
+                        "width": "1",
+                        "height": "1"
+                      }
+                    },
+                    {
+                      "displayName": "eye 5,5",
+                      "tag": "rect",
+                      "attributes": {
+                        "x": "5",
+                        "y": "5",
+                        "width": "1",
+                        "height": "1"
+                      }
+                    },
+                    {
+                      "displayName": "eye 8,5",
+                      "tag": "rect",
+                      "attributes": {
+                        "x": "8",
+                        "y": "5",
+                        "width": "1",
+                        "height": "1"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "word",
+          "tag": "span",
+          "classes": [
+            "ghost-word"
+          ]
+        }
+      ]
+    }
+  ],
+  "css": "/* The floating ghost of NURVUS (design.nurvus.ai, Button, beside \"A ghost’s tones\"): a sheet ghost drawn pixel by\n   pixel, 14 by 16, each pixel a rect. It floats up and down and back, looks to its right now and then, and blinks.\n   Three animations, all on one 4.8 s loop so they come round together:\n     ghost-float  2.4 s each way, ease-in-out, alternate: 3px below its place to 6px above (NURVUS: 1px to -2px at a third the size)\n     ghost-look   the eyes step one pixel to the right and back (steps, as a sprite's eyes move; NURVUS: every 6 s)\n     ghost-blink  the eyes, two pixels tall, close to their lower pixel for a moment (NURVUS: every 4 s)\n   Colours are the NURVUS theme's roles, so it is a ghost in every theme; the values after each are for a page without NURVUS. */\n.ghost-scene {\n  display: inline-flex;\n  align-items: center;\n  gap: 24px;\n  padding: 32px 48px;\n}\n.ghost-caption::after {\n  content: \"A ghost’s tones\";\n  color: var(--nv-text-muted, #a9b1d6);\n  font-family: Inter, system-ui, sans-serif;\n  font-size: 32px;\n  line-height: 48px;\n  white-space: nowrap;\n}\n.ghost-word::after {\n  content: \"Boooo!\";\n  color: var(--nv-text-muted, #a9b1d6);\n  font-family: var(--nv-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);\n  font-size: 32px;\n  line-height: 48px;\n  letter-spacing: 0.04em;\n  white-space: nowrap;\n}\n.ghost-art {\n  flex: none;\n  overflow: visible;\n  animation: ghost-float 2.4s ease-in-out infinite alternate;\n}\n.ghost-sheet {\n  fill: var(--nv-raised, var(--nv-surface, #191b2e));\n}\n.ghost-edge {\n  fill: var(--nv-text, #d6deff);\n}\n.ghost-mouth {\n  fill: var(--nv-accent, #8a89fa);\n}\n.ghost-look {\n  fill: var(--nv-text, #d6deff);\n  animation: ghost-look 4.8s steps(1, end) infinite;\n}\n.ghost-blink {\n  transform-box: fill-box;\n  transform-origin: 50% 100%;\n  animation: ghost-blink 4.8s steps(1, end) infinite;\n}\n@keyframes ghost-float {\n  from { transform: translateY(3px); }\n  to { transform: translateY(-6px); }\n}\n@keyframes ghost-look {\n  0%, 100% { transform: none; }\n  55% { transform: translateX(1px); }\n  75% { transform: none; }\n}\n@keyframes ghost-blink {\n  0%, 100% { transform: none; }\n  92% { transform: scaleY(0.5); }\n  96% { transform: none; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ghost-art,\n  .ghost-look,\n  .ghost-blink { animation: none; }\n}"
+}
