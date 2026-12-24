@@ -1,0 +1,248 @@
+{
+  "author": "Javier Escalante Alfaro",
+  "title": "CSS Factory Animation",
+  "url": "https://codepen.io/Itsca/pen/BaLzbG",
+  "authorUrl": "https://codepen.io/Itsca",
+  "adapted": true,
+  "license": "MIT license",
+  "elements": [
+    {
+      "displayName": "factory (scene)",
+      "classes": [
+        "factory-wraper"
+      ],
+      "elements": [
+        {
+          "displayName": "stand 1",
+          "classes": [
+            "factory-stand",
+            "factory-stand1"
+          ]
+        },
+        {
+          "displayName": "stand 2",
+          "classes": [
+            "factory-stand",
+            "factory-stand2"
+          ]
+        },
+        {
+          "displayName": "belt",
+          "classes": [
+            "factory-band"
+          ],
+          "elements": [
+            {
+              "displayName": "wheel 1",
+              "classes": [
+                "factory-wheel",
+                "factory-wheel1"
+              ]
+            },
+            {
+              "displayName": "wheel 2",
+              "classes": [
+                "factory-wheel",
+                "factory-wheel2"
+              ]
+            },
+            {
+              "displayName": "wheel 3",
+              "classes": [
+                "factory-wheel",
+                "factory-wheel3"
+              ]
+            },
+            {
+              "displayName": "wheel 4",
+              "classes": [
+                "factory-wheel",
+                "factory-wheel4"
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "package",
+          "classes": [
+            "factory-package"
+          ]
+        },
+        {
+          "displayName": "building",
+          "classes": [
+            "factory-mainFactory"
+          ]
+        },
+        {
+          "displayName": "door",
+          "classes": [
+            "factory-door"
+          ]
+        },
+        {
+          "displayName": "window 1",
+          "classes": [
+            "factory-window",
+            "factory-window1"
+          ]
+        },
+        {
+          "displayName": "window 2",
+          "classes": [
+            "factory-window",
+            "factory-window2"
+          ]
+        },
+        {
+          "displayName": "chimney 1",
+          "classes": [
+            "factory-chim1"
+          ]
+        },
+        {
+          "displayName": "chimney 2",
+          "classes": [
+            "factory-chim2"
+          ]
+        },
+        {
+          "displayName": "roof 1",
+          "classes": [
+            "factory-roof1"
+          ]
+        },
+        {
+          "displayName": "roof 2",
+          "classes": [
+            "factory-roof2"
+          ]
+        },
+        {
+          "displayName": "stripe 1",
+          "classes": [
+            "factory-stripe",
+            "factory-stripe1"
+          ]
+        },
+        {
+          "displayName": "stripe 2",
+          "classes": [
+            "factory-stripe",
+            "factory-stripe2"
+          ]
+        },
+        {
+          "displayName": "stripe 3",
+          "classes": [
+            "factory-stripe",
+            "factory-stripe3"
+          ]
+        },
+        {
+          "displayName": "stripe 4",
+          "classes": [
+            "factory-stripe",
+            "factory-stripe4"
+          ]
+        },
+        {
+          "displayName": "smoke 1",
+          "classes": [
+            "factory-smoke",
+            "factory-smoke1"
+          ],
+          "elements": [
+            {
+              "displayName": "puff 1",
+              "classes": [
+                "factory-sCloud",
+                "factory-sCloudA"
+              ]
+            },
+            {
+              "displayName": "puff 2",
+              "classes": [
+                "factory-sCloud",
+                "factory-sCloudB"
+              ]
+            },
+            {
+              "displayName": "puff 3",
+              "classes": [
+                "factory-sCloud",
+                "factory-sCloudC"
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "smoke 2",
+          "classes": [
+            "factory-smoke",
+            "factory-smoke2"
+          ],
+          "elements": [
+            {
+              "displayName": "puff 4",
+              "classes": [
+                "factory-sCloud",
+                "factory-sCloudA"
+              ]
+            },
+            {
+              "displayName": "puff 5",
+              "classes": [
+                "factory-sCloud",
+                "factory-sCloudB"
+              ]
+            },
+            {
+              "displayName": "puff 6",
+              "classes": [
+                "factory-sCloud",
+                "factory-sCloudC"
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "tree",
+          "classes": [
+            "factory-tree"
+          ],
+          "elements": [
+            {
+              "displayName": "trunk",
+              "classes": [
+                "factory-branch"
+              ]
+            },
+            {
+              "displayName": "leaves 1",
+              "classes": [
+                "factory-leaves",
+                "factory-leaves1"
+              ]
+            },
+            {
+              "displayName": "leaves 2",
+              "classes": [
+                "factory-leaves",
+                "factory-leaves2"
+              ]
+            },
+            {
+              "displayName": "leaves 3",
+              "classes": [
+                "factory-leaves",
+                "factory-leaves3"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "css": "/* CSS Factory Animation, by Javier Escalante Alfaro: https://codepen.io/Itsca/pen/BaLzbG (MIT license).\n   Adapted for this app: ids are classes (so each part can be edited), -webkit- names are the standard ones, the page's\n   background is on the scene, and each delay is its own minus one period (the same motion once it is running; this\n   app's clock then loops without a jump). The drawing, colours, sizes and timings are the author's.\n   To change this credit or have the preset taken down: https://github.com/kwehhh/css-animation-factory/issues/new */\n@keyframes goSmoke {\n  0% { opacity: 0; }\n  75% { opacity: 1; }\n  100% { opacity: 0; transform: scale(2,2) translateY(-20px) rotate(30deg); }\n}\n@keyframes goWindow {\n  0% { background-color: #F5F19A; }\n  100% { background-color: #D3BD54; }\n}\n@keyframes goWheels {\n  100% { transform: rotate(360deg); }\n}\n@keyframes goPackage {\n  83% { transform: translateX(120px); }\n  95% { transform: translateX(130px) translateY(25px) rotate(90deg); }\n  100% { transform: translateX(130px) translateY(25px) rotate(90deg); }\n}\n.factory-wraper {\n  width: 400px;\n  height: 350px;\n  position: relative;\n  background-color: #899E97;\n  border-radius: 16px;\n  font-size: 16px;\n}\n.factory-stand {\n  width: 10px;\n  height: 13px;\n  position: absolute;\n  background-color: #BCBEC0;\n  top: 279px;\n}\n.factory-stand1 {\n  left: 251px;\n}\n.factory-stand2 {\n  left: 321px;\n}\n.factory-band {\n  width: 100px;\n  height: 13px;\n  border-top-right-radius: 10px;\n  border-bottom-right-radius: 10px;\n  position: absolute;\n  background-color: #58595B;\n  top: 266px;\n  left: 241px;\n}\n.factory-wheel {\n  width: 12px;\n  height: 12px;\n  border-radius: 12px;\n  background-color: #414042;\n  position: absolute;\n}\n.factory-wheel:after {\n  content: \"\";\n  display: block;\n  width: 12px;\n  height: 2px;\n  background-color: #F5F19A;\n  position: absolute;\n  top: 5px;\n}\n.factory-wheel1 {\n  left: 5px;\n  animation: goWheels 0.5s -0.4s linear infinite normal;\n}\n.factory-wheel2 {\n  left: 31px;\n  animation: goWheels 0.5s -0.3s linear infinite normal;\n}\n.factory-wheel3 {\n  left: 56px;\n  animation: goWheels 0.5s -0.2s linear infinite normal;\n}\n.factory-wheel4 {\n  left: 79px;\n  animation: goWheels 0.5s -0.1s linear infinite normal;\n}\n.factory-package {\n  width: 20px;\n  height: 20px;\n  position: absolute;\n  background-color: #403F63;\n  top: 246px;\n  left: 220px;\n  animation: goPackage 2s -1.7s linear infinite normal;\n}\n.factory-mainFactory {\n  width: 150px;\n  height: 100px;\n  background-color: #CFB499;\n  position: absolute;\n  top: 195px;\n  left: 91px;\n}\n.factory-door {\n  width: 25px;\n  height: 40px;\n  background-color: #403F63;\n  position: absolute;\n  top: 255px;\n  left: 155px;\n}\n.factory-door:after {\n  content: \"\";\n  display: block;\n  width: 5px;\n  height: 5px;\n  border-radius: 5px;\n  background-color: #F5F19A;\n  position: absolute;\n  top: 21px;\n  left: 15px;\n}\n.factory-window {\n  width: 25px;\n  height: 25px;\n  box-sizing: content-box;\n  background-color: #F5F19A;\n  position: absolute;\n  border: 2px solid #403F63;\n  transition: background-color 0.3s linear;\n  animation: goWindow 3s infinite alternate;\n}\n.factory-window1 {\n  top: 216px;\n  left: 109px;\n}\n.factory-window2 {\n  top: 216px;\n  left: 197px;\n}\n.factory-roof1 {\n  width: 0px;\n  height: 0px;\n  box-sizing: content-box;\n  border-style: solid;\n  border-width: 0 0 33px 64px;\n  border-color: transparent transparent #403F63 transparent;\n  position: absolute;\n  top: 162px;\n  left: 91px;\n}\n.factory-roof2 {\n  width: 0px;\n  height: 0px;\n  box-sizing: content-box;\n  border-style: solid;\n  border-width: 0 0 44px 86px;\n  border-color: transparent transparent #403F63 transparent;\n  position: absolute;\n  top: 151px;\n  left: 155px;\n}\n.factory-chim1 {\n  width: 25px;\n  height: 80px;\n  background-color: #E2C4A5;\n  position: absolute;\n  top: 115px;\n  left: 155px;\n}\n.factory-chim2 {\n  width: 25px;\n  height: 102px;\n  background-color: #E2C4A5;\n  position: absolute;\n  top: 93px;\n  left: 198px;\n}\n.factory-stripe {\n  width: 25px;\n  height: 10px;\n  background-color: #BE1E2D;\n  position: absolute;\n}\n.factory-stripe1 {\n  top: 128px;\n  left: 155px;\n}\n.factory-stripe2 {\n  top: 145px;\n  left: 155px;\n}\n.factory-stripe3 {\n  top: 105px;\n  left: 198px;\n}\n.factory-stripe4 {\n  top: 123px;\n  left: 198px;\n}\n.factory-smoke {\n  width: 19px;\n  height: 18px;\n  position: absolute;\n  opacity: 0;\n}\n.factory-sCloud {\n  width: 60%;\n  height: 0.7em;\n  background-color: #E6E7E8;\n  position: absolute;\n  border-radius: 18px;\n}\n.factory-smoke1 {\n  top: 91px;\n  left: 157px;\n  animation: goSmoke 2s -1.7s infinite normal;\n}\n.factory-smoke2 {\n  top: 71px;\n  left: 200px;\n  animation: goSmoke 2s -0.7s infinite normal;\n}\n.factory-sCloudA {\n  top: 2px;\n}\n.factory-sCloudB {\n  left: 6px;\n}\n.factory-sCloudC {\n  top: 6px;\n  left: 7px;\n}\n.factory-tree {\n  width: 54px;\n  height: 87px;\n  position: absolute;\n  top: 208px;\n  left: 60px;\n}\n.factory-branch {\n  width: 9px;\n  height: 37px;\n  position: absolute;\n  background-color: #754C29;\n  top: 50px;\n  left: 23px;\n}\n.factory-leaves {\n  width: 35px;\n  height: 35px;\n  background-color: #8DC63F;\n  position: absolute;\n  border-radius: 18px;\n}\n.factory-leaves1 {\n  top: 20px;\n}\n.factory-leaves2 {\n  left: 10px;\n}\n.factory-leaves3 {\n  top: 20px;\n  left: 19px;\n}"
+}

@@ -7,6 +7,7 @@ the original.
 |---|---|---|---|
 | Submarine with CSS | [Alberto Jerez](https://codepen.io/ajerez) | https://codepen.io/ajerez/pen/EaEEOW | MIT |
 | Dump Truck Loading Animation (adapted to this app's format) | [Jon Kantner](https://codepen.io/jkantner) | https://codepen.io/jkantner/pen/EdBJxy | MIT |
+| CSS Factory Animation (adapted: ids as classes, standard property names, delays shifted by one period) | [Javier Escalante Alfaro](https://codepen.io/Itsca) | https://codepen.io/Itsca/pen/BaLzbG | MIT |
 
 Public Pens on CodePen are MIT licensed (https://blog.codepen.io/documentation/licensing/). The license, for the
 presets above, each copyright its author:
