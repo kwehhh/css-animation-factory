@@ -19,7 +19,7 @@ import PresetCredits from './components/PresetCredits/PresetCredits.jsx';
 import KeyframeIsland from './components/Timeline/KeyframeIsland.jsx';
 import IsolationBar from './components/IsolationBar/IsolationBar.jsx';
 import TimelinePanel from './components/Timeline/TimelinePanel.jsx';
-import TimelineController, { clampSpeed } from './timeline/TimelineController.js';
+import TimelineController from './timeline/TimelineController.js';
 import { convertCamelToKebabCase } from '../util/StringUtil.js';
 import { indentFormatter } from '../util/CSSUtil.js';
 import { svgToElements } from '../util/svgToElements.js';
@@ -37,7 +37,8 @@ const LAYERS_WIDTH = { default: 180, min: 180, max: 480 };
 const LAYERS_WIDTH_STORAGE_KEY = 'caf.layersWidth';
 // Timeline panel height (px). The max also stops at 70% of the window.
 const TIMELINE_HEIGHT = { default: 240, min: 140, max: 600 };
-// { open, height, loop, speed, animatedOnly }: the Timeline panel as you left it.
+// { open, height, animatedOnly }: the Timeline panel's layout as you left it. Loop and speed are playback, not
+// layout: every visit starts on loop + 1×, so a scene never comes back slow (or stopped) without saying why.
 const TIMELINE_STORAGE_KEY = 'caf.timeline';
 // The keyframe island floats this far above the bottom (or the Timeline panel).
 const ISLAND_GAP = 16;
@@ -106,8 +107,6 @@ function readStoredTimeline() {
     const stored = JSON.parse(window.localStorage.getItem(TIMELINE_STORAGE_KEY)) || {};
     if (typeof stored.open === 'boolean') settings.open = stored.open;
     if (stored.height >= TIMELINE_HEIGHT.min && stored.height <= TIMELINE_HEIGHT.max) settings.height = stored.height;
-    if (typeof stored.loop === 'boolean') settings.loop = stored.loop;
-    if (clampSpeed(stored.speed) === stored.speed) settings.speed = stored.speed;
     if (typeof stored.animatedOnly === 'boolean') settings.animatedOnly = stored.animatedOnly;
   } catch {
     // Storage blocked or corrupt: use the defaults.
@@ -598,8 +597,6 @@ export default class App extends React.Component {
   }
 
   handleTimelineChange = () => {
-    // Loop and speed are changed inside the panels: remember them.
-    this.saveTimelineSettings();
     if (this.timeline.model !== this.state.timelineModel) {
       this.setState({ timelineModel: this.timeline.model });
     }
@@ -610,8 +607,6 @@ export default class App extends React.Component {
       window.localStorage.setItem(TIMELINE_STORAGE_KEY, JSON.stringify({
         open: this.state.showTimeline,
         height: this.state.timelineHeight,
-        loop: this.timeline.loop,
-        speed: this.timeline.speed,
         animatedOnly: this.state.timelineAnimatedOnly
       }));
     } catch {
