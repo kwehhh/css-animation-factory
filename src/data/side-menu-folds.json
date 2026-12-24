@@ -4,140 +4,136 @@
   "url": "",
   "elements": [
     {
-      "displayName": "scene",
+      "displayName": "window",
       "classes": [
-        "fold-scene"
+        "menu-scene"
       ],
       "elements": [
         {
-          "displayName": "stage",
+          "displayName": "top bar",
           "classes": [
-            "fold-stage"
+            "menu-bar"
+          ]
+        },
+        {
+          "displayName": "menu button",
+          "classes": [
+            "menu-button"
+          ]
+        },
+        {
+          "displayName": "side menu",
+          "classes": [
+            "menu-side"
           ],
           "elements": [
             {
-              "displayName": "top bar",
+              "displayName": "row 1",
               "classes": [
-                "fold-bar"
-              ],
-              "elements": [
-                {
-                  "displayName": "menu button",
-                  "classes": [
-                    "fold-burger"
-                  ]
-                }
+                "menu-row",
+                "menu-r1",
+                "menu-row-on"
               ]
             },
             {
-              "displayName": "shell",
+              "displayName": "row 2",
               "classes": [
-                "fold-shell"
-              ],
-              "elements": [
-                {
-                  "displayName": "menu column",
-                  "classes": [
-                    "fold-menu-column"
-                  ],
-                  "elements": [
-                    {
-                      "displayName": "menu",
-                      "classes": [
-                        "fold-menu"
-                      ],
-                      "elements": [
-                        {
-                          "displayName": "menu row 1",
-                          "classes": [
-                            "fold-menu-row",
-                            "fold-menu-row-current"
-                          ]
-                        },
-                        {
-                          "displayName": "menu row 2",
-                          "classes": [
-                            "fold-menu-row"
-                          ]
-                        },
-                        {
-                          "displayName": "menu row 3",
-                          "classes": [
-                            "fold-menu-row"
-                          ]
-                        },
-                        {
-                          "displayName": "menu row 4",
-                          "classes": [
-                            "fold-menu-row"
-                          ]
-                        },
-                        {
-                          "displayName": "menu row 5",
-                          "classes": [
-                            "fold-menu-row"
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "displayName": "content",
-                  "classes": [
-                    "fold-content"
-                  ],
-                  "elements": [
-                    {
-                      "displayName": "card 1",
-                      "classes": [
-                        "fold-card"
-                      ]
-                    },
-                    {
-                      "displayName": "card 2",
-                      "classes": [
-                        "fold-card"
-                      ]
-                    },
-                    {
-                      "displayName": "card 3",
-                      "classes": [
-                        "fold-card"
-                      ]
-                    },
-                    {
-                      "displayName": "card 4",
-                      "classes": [
-                        "fold-card"
-                      ]
-                    },
-                    {
-                      "displayName": "card 5",
-                      "classes": [
-                        "fold-card"
-                      ]
-                    },
-                    {
-                      "displayName": "card 6",
-                      "classes": [
-                        "fold-card"
-                      ]
-                    }
-                  ]
-                }
+                "menu-row",
+                "menu-r2"
+              ]
+            },
+            {
+              "displayName": "row 3",
+              "classes": [
+                "menu-row",
+                "menu-r3"
+              ]
+            },
+            {
+              "displayName": "row 4",
+              "classes": [
+                "menu-row",
+                "menu-r4"
+              ]
+            },
+            {
+              "displayName": "row 5",
+              "classes": [
+                "menu-row",
+                "menu-r5"
               ]
             }
           ]
         },
         {
-          "displayName": "note",
+          "displayName": "note 1",
           "classes": [
-            "fold-note"
+            "menu-card",
+            "menu-c1",
+            "menu-sun"
+          ]
+        },
+        {
+          "displayName": "note 2",
+          "classes": [
+            "menu-card",
+            "menu-c2"
+          ]
+        },
+        {
+          "displayName": "note 3",
+          "classes": [
+            "menu-card",
+            "menu-c3",
+            "menu-mint"
+          ]
+        },
+        {
+          "displayName": "note 4",
+          "classes": [
+            "menu-card",
+            "menu-c4",
+            "menu-rose"
+          ]
+        },
+        {
+          "displayName": "note 5",
+          "classes": [
+            "menu-card",
+            "menu-c5",
+            "menu-sky"
+          ]
+        },
+        {
+          "displayName": "note 6",
+          "classes": [
+            "menu-card",
+            "menu-c6",
+            "menu-slate"
+          ]
+        },
+        {
+          "displayName": "click 1",
+          "classes": [
+            "menu-ring",
+            "menu-ring1"
+          ]
+        },
+        {
+          "displayName": "click 2",
+          "classes": [
+            "menu-ring",
+            "menu-ring2"
+          ]
+        },
+        {
+          "displayName": "pointer",
+          "classes": [
+            "menu-cursor"
           ]
         }
       ]
     }
   ],
-  "css": "/* The side menu folds away (WordMe.sh, App.css: .dp-shell, .dp-app--navHidden).\n   Timing: 180 ms each way. Curve: ease. What moves: the page's first grid column,\n   280px to 0 there (140px to 0 here); the content takes the room.\n   Rule: close the column, not the menu. The menu keeps its own width inside it, so\n   it slides shut and its words never squeeze.\n   One loop is 3.6 s: open, fold at 0.9 s (25% to 30%), stay shut, unfold at 2.52 s\n   (70% to 75%), open. */\n.fold-scene {\n  width: 480px;\n  max-width: 90vw;\n  border-radius: 12px;\n  background: #ffffff;\n  box-shadow: 0 8px 24px rgba(15, 18, 28, 0.2);\n  overflow: hidden;\n}\n.fold-stage {\n  position: relative;\n  height: 300px;\n  background: #f3f4f6;\n  overflow: hidden;\n}\n.fold-note {\n  padding: 12px 16px;\n  border-top: 1px solid #dfe2e8;\n  color: #5b6272;\n  font-size: 12px;\n  line-height: 16px;\n}\n.fold-note::before {\n  content: \"180 ms each way, ease, on grid-template-columns\";\n  display: block;\n  margin-bottom: 4px;\n  color: #1f2430;\n  font-weight: 600;\n}\n.fold-note::after {\n  content: \"Close the column, not the menu: the menu keeps its own width, so it slides shut and its words never squeeze.\";\n}\n.fold-bar {\n  position: relative;\n  height: 40px;\n  box-sizing: border-box;\n  border-bottom: 1px solid #dfe2e8;\n  background: #ffffff;\n}\n.fold-burger {\n  position: absolute;\n  left: 16px;\n  top: 13px;\n  width: 16px;\n  height: 2px;\n  border-radius: 1px;\n  background: #4f6bed;\n  box-shadow: 0 6px 0 #4f6bed, 0 12px 0 #4f6bed;\n}\n.fold-shell {\n  display: grid;\n  grid-template-columns: 140px minmax(0, 1fr);\n  height: 260px;\n  animation: fold-shell-columns 3.6s linear infinite;\n}\n.fold-menu-column {\n  min-width: 0;\n  overflow: hidden;\n  background: #ffffff;\n}\n.fold-menu {\n  width: 140px;\n  height: 100%;\n  box-sizing: border-box;\n  padding: 16px 12px;\n  border-right: 1px solid #dfe2e8;\n}\n.fold-menu-row {\n  width: 92px;\n  height: 8px;\n  margin-bottom: 16px;\n  border-radius: 4px;\n  background: #b9bfcb;\n}\n.fold-menu-row-current {\n  background: #4f6bed;\n}\n.fold-content {\n  min-width: 0;\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  grid-auto-rows: 84px;\n  gap: 16px;\n  padding: 24px 16px;\n}\n.fold-card {\n  border: 1px solid #dfe2e8;\n  border-radius: 8px;\n  background: #ffffff;\n}\n@keyframes fold-shell-columns {\n  0% { grid-template-columns: 140px minmax(0, 1fr); }\n  25% { grid-template-columns: 140px minmax(0, 1fr); animation-timing-function: ease; }\n  30% { grid-template-columns: 0px minmax(0, 1fr); }\n  70% { grid-template-columns: 0px minmax(0, 1fr); animation-timing-function: ease; }\n  75% { grid-template-columns: 140px minmax(0, 1fr); }\n  100% { grid-template-columns: 140px minmax(0, 1fr); }\n}\n"
+  "css": "/* The side menu folds (WordMe.sh, the top bar's menu button and Cmd B).\n   The menu slides out to the left, its rows leaving one after another, while the notes take the room: two columns\n   become three, each note sliding to its new place a moment after the one before. Pressed again, the menu comes\n   back and its rows follow it in.\n   Here: 480 ms, cubic-bezier(0.2, 0, 0, 1), notes 40 ms apart. One loop is 6.8 s. */\n.menu-scene {\n  position: relative;\n  width: 512px;\n  height: 322px;\n  border-radius: 16px;\n  background: linear-gradient(160deg, #fff7f0, #fdf1f6 60%, #f6f1ff);\n  box-shadow: 0 12px 32px rgba(43, 27, 61, 0.22);\n  overflow: hidden;\n  font-size: 0;\n}\n.menu-bar {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 44px;\n  box-sizing: border-box;\n  border-bottom: 1px solid rgba(43, 27, 61, 0.1);\n  background: rgba(255, 255, 255, 0.6);\n}\n.menu-bar::before {\n  content: \"\";\n  position: absolute;\n  left: 150px;\n  top: 10px;\n  width: 230px;\n  height: 24px;\n  border-radius: 12px;\n  background: rgba(43, 27, 61, 0.08);\n}\n.menu-bar::after {\n  content: \"\";\n  position: absolute;\n  right: 14px;\n  top: 10px;\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n  background: linear-gradient(135deg, #ffb36b, #e0569b);\n}\n.menu-cursor {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 16px;\n  height: 22px;\n  z-index: 20;\n  filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));\n  animation: menu-cursor 6800ms linear infinite;\n}\n.menu-cursor::before {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  background: #2b1b3d;\n  clip-path: polygon(0 0, 0 78%, 24% 60%, 42% 100%, 58% 92%, 40% 54%, 72% 54%);\n}\n.menu-ring {\n  position: absolute;\n  width: 28px;\n  height: 28px;\n  margin: -14px 0 0 -14px;\n  border-radius: 50%;\n  border: 2px solid #e0569b;\n  box-sizing: border-box;\n  opacity: 0;\n  z-index: 19;\n  pointer-events: none;\n}\n.menu-card {\n  position: absolute;\n  left: 0;\n  top: 0;\n  box-sizing: border-box;\n  border-radius: 10px;\n  border: 1px solid rgba(43, 27, 61, 0.12);\n  background: #ffffff;\n  box-shadow: 0 1px 2px rgba(43, 27, 61, 0.08);\n}\n.menu-card::before {\n  content: \"\";\n  position: absolute;\n  left: 12px;\n  top: 12px;\n  width: 54%;\n  height: 7px;\n  border-radius: 4px;\n  background: rgba(43, 27, 61, 0.7);\n}\n.menu-card::after {\n  content: \"\";\n  position: absolute;\n  left: 12px;\n  right: 18px;\n  top: 30px;\n  bottom: 12px;\n  background: repeating-linear-gradient(to bottom, rgba(43, 27, 61, 0.22) 0px, rgba(43, 27, 61, 0.22) 4px, transparent 4px, transparent 12px);\n  border-radius: 2px;\n  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 10px), transparent);\n  mask-image: linear-gradient(to bottom, #000 calc(100% - 10px), transparent);\n}\n.menu-sun {\n  background: #ffefba;\n}\n.menu-mint {\n  background: #d6f3dc;\n}\n.menu-sky {\n  background: #d7eaff;\n}\n.menu-rose {\n  background: #ffdce5;\n}\n.menu-slate {\n  background: #e7e6f0;\n}\n.menu-button {\n  position: absolute;\n  left: 12px;\n  top: 8px;\n  width: 28px;\n  height: 28px;\n  border-radius: 8px;\n  animation: menu-button 6800ms linear infinite;\n}\n.menu-button::before {\n  content: \"\";\n  position: absolute;\n  left: 6px;\n  top: 7px;\n  width: 16px;\n  height: 14px;\n  box-sizing: border-box;\n  border-radius: 3px;\n  border: 2px solid #2b1b3d;\n}\n.menu-button::after {\n  content: \"\";\n  position: absolute;\n  left: 11px;\n  top: 7px;\n  width: 2px;\n  height: 14px;\n  background: #2b1b3d;\n}\n.menu-side {\n  position: absolute;\n  left: 0;\n  top: 44px;\n  width: 140px;\n  bottom: 0;\n  box-sizing: border-box;\n  padding: 14px 10px;\n  border-right: 1px solid rgba(43, 27, 61, 0.1);\n  background: rgba(255, 255, 255, 0.45);\n  animation: menu-side 6800ms linear infinite;\n}\n.menu-row {\n  position: relative;\n  height: 24px;\n  margin-bottom: 4px;\n  border-radius: 8px;\n}\n.menu-row::before {\n  content: \"\";\n  position: absolute;\n  left: 8px;\n  top: 6px;\n  width: 12px;\n  height: 12px;\n  box-sizing: border-box;\n  border-radius: 4px;\n  border: 2px solid rgba(43, 27, 61, 0.5);\n}\n.menu-row::after {\n  content: \"\";\n  position: absolute;\n  left: 28px;\n  top: 9px;\n  width: 52%;\n  height: 6px;\n  border-radius: 3px;\n  background: rgba(43, 27, 61, 0.35);\n}\n.menu-row-on {\n  background: rgba(224, 86, 155, 0.14);\n  box-shadow: inset 0 0 0 1px rgba(224, 86, 155, 0.45);\n}\n.menu-r1 {\n  animation: menu-r1 6800ms linear infinite;\n}\n.menu-r2 {\n  animation: menu-r2 6800ms linear infinite;\n}\n.menu-r3 {\n  animation: menu-r3 6800ms linear infinite;\n}\n.menu-r4 {\n  animation: menu-r4 6800ms linear infinite;\n}\n.menu-r5 {\n  animation: menu-r5 6800ms linear infinite;\n}\n@keyframes menu-r1 {\n  0% { transform: translate(0px, 0px); opacity: 1; }\n  18.38% { transform: translate(0px, 0px); opacity: 1; animation-timing-function: cubic-bezier(0.4, 0, 1, 1); }\n  22.21% { transform: translate(-28px, 0px); opacity: 0; }\n  59.12% { transform: translate(-28px, 0px); opacity: 0; animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1); }\n  64.71% { transform: translate(0px, 0px); opacity: 1; }\n  100% { transform: translate(0px, 0px); opacity: 1; }\n}\n@keyframes menu-r2 {\n  0% { transform: translate(0px, 0px); opacity: 1; }\n  18.9% { transform: translate(0px, 0px); opacity: 1; animation-timing-function: cubic-bezier(0.4, 0, 1, 1); }\n  22.72% { transform: translate(-28px, 0px); opacity: 0; }\n  59.78% { transform: translate(-28px, 0px); opacity: 0; animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1); }\n  65.37% { transform: translate(0px, 0px); opacity: 1; }\n  100% { transform: translate(0px, 0px); opacity: 1; }\n}\n@keyframes menu-r3 {\n  0% { transform: translate(0px, 0px); opacity: 1; }\n  19.41% { transform: translate(0px, 0px); opacity: 1; animation-timing-function: cubic-bezier(0.4, 0, 1, 1); }\n  23.24% { transform: translate(-28px, 0px); opacity: 0; }\n  60.44% { transform: translate(-28px, 0px); opacity: 0; animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1); }\n  66.03% { transform: translate(0px, 0px); opacity: 1; }\n  100% { transform: translate(0px, 0px); opacity: 1; }\n}\n@keyframes menu-r4 {\n  0% { transform: translate(0px, 0px); opacity: 1; }\n  19.93% { transform: translate(0px, 0px); opacity: 1; animation-timing-function: cubic-bezier(0.4, 0, 1, 1); }\n  23.75% { transform: translate(-28px, 0px); opacity: 0; }\n  61.1% { transform: translate(-28px, 0px); opacity: 0; animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1); }\n  66.69% { transform: translate(0px, 0px); opacity: 1; }\n  100% { transform: translate(0px, 0px); opacity: 1; }\n}\n@keyframes menu-r5 {\n  0% { transform: translate(0px, 0px); opacity: 1; }\n  20.44% { transform: translate(0px, 0px); opacity: 1; animation-timing-function: cubic-bezier(0.4, 0, 1, 1); }\n  24.26% { transform: translate(-28px, 0px); opacity: 0; }\n  61.76% { transform: translate(-28px, 0px); opacity: 0; animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1); }\n  67.35% { transform: translate(0px, 0px); opacity: 1; }\n  100% { transform: translate(0px, 0px); opacity: 1; }\n}\n@keyframes menu-side {\n  0% { transform: translate(0px, 0px); opacity: 1; }\n  18.38% { transform: translate(0px, 0px); opacity: 1; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  25.44% { transform: translate(-140px, 0px); opacity: 0.4; }\n  57.35% { transform: translate(-140px, 0px); opacity: 0.4; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  64.41% { transform: translate(0px, 0px); opacity: 1; }\n  100% { transform: translate(0px, 0px); opacity: 1; }\n}\n.menu-c1 {\n  height: 72px;\n  animation: menu-c1 6800ms linear infinite;\n}\n.menu-c2 {\n  height: 72px;\n  animation: menu-c2 6800ms linear infinite;\n}\n.menu-c3 {\n  height: 72px;\n  animation: menu-c3 6800ms linear infinite;\n}\n.menu-c4 {\n  height: 72px;\n  animation: menu-c4 6800ms linear infinite;\n}\n.menu-c5 {\n  height: 72px;\n  animation: menu-c5 6800ms linear infinite;\n}\n.menu-c6 {\n  height: 72px;\n  animation: menu-c6 6800ms linear infinite;\n}\n@keyframes menu-c1 {\n  0% { transform: translate(156px, 64px); width: 160px; }\n  19.26% { transform: translate(156px, 64px); width: 160px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  26.32% { transform: translate(20px, 64px); width: 148px; }\n  60.88% { transform: translate(20px, 64px); width: 148px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  67.94% { transform: translate(156px, 64px); width: 160px; }\n  100% { transform: translate(156px, 64px); width: 160px; }\n}\n@keyframes menu-c2 {\n  0% { transform: translate(330px, 64px); width: 160px; }\n  19.85% { transform: translate(330px, 64px); width: 160px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  26.91% { transform: translate(182px, 64px); width: 148px; }\n  60.29% { transform: translate(182px, 64px); width: 148px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  67.35% { transform: translate(330px, 64px); width: 160px; }\n  100% { transform: translate(330px, 64px); width: 160px; }\n}\n@keyframes menu-c3 {\n  0% { transform: translate(156px, 150px); width: 160px; }\n  20.44% { transform: translate(156px, 150px); width: 160px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  27.5% { transform: translate(344px, 64px); width: 148px; }\n  59.71% { transform: translate(344px, 64px); width: 148px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  66.76% { transform: translate(156px, 150px); width: 160px; }\n  100% { transform: translate(156px, 150px); width: 160px; }\n}\n@keyframes menu-c4 {\n  0% { transform: translate(330px, 150px); width: 160px; }\n  21.03% { transform: translate(330px, 150px); width: 160px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  28.09% { transform: translate(20px, 150px); width: 148px; }\n  59.12% { transform: translate(20px, 150px); width: 148px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  66.18% { transform: translate(330px, 150px); width: 160px; }\n  100% { transform: translate(330px, 150px); width: 160px; }\n}\n@keyframes menu-c5 {\n  0% { transform: translate(156px, 236px); width: 160px; }\n  21.62% { transform: translate(156px, 236px); width: 160px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  28.68% { transform: translate(182px, 150px); width: 148px; }\n  58.53% { transform: translate(182px, 150px); width: 148px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  65.59% { transform: translate(156px, 236px); width: 160px; }\n  100% { transform: translate(156px, 236px); width: 160px; }\n}\n@keyframes menu-c6 {\n  0% { transform: translate(330px, 236px); width: 160px; }\n  22.21% { transform: translate(330px, 236px); width: 160px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  29.26% { transform: translate(344px, 150px); width: 148px; }\n  57.94% { transform: translate(344px, 150px); width: 148px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  65% { transform: translate(330px, 236px); width: 160px; }\n  100% { transform: translate(330px, 236px); width: 160px; }\n}\n.menu-ring1 {\n  left: 26px;\n  top: 22px;\n  animation: menu-ring1 6800ms linear infinite;\n}\n.menu-ring2 {\n  left: 26px;\n  top: 22px;\n  animation: menu-ring2 6800ms linear infinite;\n}\n@keyframes menu-cursor {\n  0% { transform: translate(300px, 250px) scale(1); }\n  5.88% { transform: translate(300px, 250px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  15.44% { transform: translate(22px, 18px) scale(1); }\n  17.5% { transform: translate(22px, 18px) scale(1); animation-timing-function: ease-out; }\n  18.82% { transform: translate(22px, 18px) scale(0.82); animation-timing-function: ease-out; }\n  20.88% { transform: translate(22px, 18px) scale(1); }\n  56.47% { transform: translate(22px, 18px) scale(1); animation-timing-function: ease-out; }\n  57.79% { transform: translate(22px, 18px) scale(0.82); animation-timing-function: ease-out; }\n  59.85% { transform: translate(22px, 18px) scale(1); }\n  76.47% { transform: translate(22px, 18px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  86.76% { transform: translate(300px, 250px) scale(1); }\n  100% { transform: translate(300px, 250px) scale(1); }\n}\n@keyframes menu-ring1 {\n  0% { transform: scale(0.3); opacity: 0; }\n  18.38% { transform: scale(0.3); opacity: 0; animation-timing-function: ease-out; }\n  18.4% { transform: scale(0.3); opacity: 0.8; animation-timing-function: ease-out; }\n  25.46% { transform: scale(1.7); opacity: 0; }\n  25.74% { transform: scale(1.7); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  25.75% { transform: scale(0.3); opacity: 0; }\n  100% { transform: scale(0.3); opacity: 0; }\n}\n@keyframes menu-ring2 {\n  0% { transform: scale(0.3); opacity: 0; }\n  57.35% { transform: scale(0.3); opacity: 0; animation-timing-function: ease-out; }\n  57.37% { transform: scale(0.3); opacity: 0.8; animation-timing-function: ease-out; }\n  64.43% { transform: scale(1.7); opacity: 0; }\n  64.71% { transform: scale(1.7); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  64.72% { transform: scale(0.3); opacity: 0; }\n  100% { transform: scale(0.3); opacity: 0; }\n}\n@keyframes menu-button {\n  0% { background: rgba(43, 27, 61, 0); }\n  13.97% { background: rgba(43, 27, 61, 0); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  16.18% { background: rgba(43, 27, 61, 0.08); }\n  17.5% { background: rgba(43, 27, 61, 0.08); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  18.68% { background: rgba(43, 27, 61, 0.18); }\n  20.15% { background: rgba(43, 27, 61, 0.18); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  23.09% { background: rgba(43, 27, 61, 0.08); }\n  56.47% { background: rgba(43, 27, 61, 0.08); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  57.65% { background: rgba(43, 27, 61, 0.18); }\n  59.12% { background: rgba(43, 27, 61, 0.18); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  62.06% { background: rgba(43, 27, 61, 0.08); }\n  76.47% { background: rgba(43, 27, 61, 0.08); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  79.41% { background: rgba(43, 27, 61, 0); }\n  100% { background: rgba(43, 27, 61, 0); }\n}\n"
 }

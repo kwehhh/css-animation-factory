@@ -4,109 +4,145 @@
   "url": "",
   "elements": [
     {
-      "displayName": "scene",
+      "displayName": "window",
       "classes": [
         "open-scene"
       ],
       "elements": [
         {
-          "displayName": "stage",
+          "displayName": "top bar",
           "classes": [
-            "open-stage"
+            "open-bar"
+          ]
+        },
+        {
+          "displayName": "note 1",
+          "classes": [
+            "open-card",
+            "open-c1"
+          ]
+        },
+        {
+          "displayName": "note 2",
+          "classes": [
+            "open-card",
+            "open-c2",
+            "open-mint"
+          ]
+        },
+        {
+          "displayName": "note 3",
+          "classes": [
+            "open-card",
+            "open-c3",
+            "open-sky"
+          ]
+        },
+        {
+          "displayName": "note 4 (opens)",
+          "classes": [
+            "open-card",
+            "open-c4",
+            "open-sun",
+            "open-source"
+          ]
+        },
+        {
+          "displayName": "note 5",
+          "classes": [
+            "open-card",
+            "open-c5",
+            "open-rose"
+          ]
+        },
+        {
+          "displayName": "note 6",
+          "classes": [
+            "open-card",
+            "open-c6",
+            "open-slate"
+          ]
+        },
+        {
+          "displayName": "dimmed page",
+          "classes": [
+            "open-backdrop"
+          ]
+        },
+        {
+          "displayName": "open note",
+          "classes": [
+            "open-dialog"
           ],
           "elements": [
             {
-              "displayName": "card 1",
+              "displayName": "title",
               "classes": [
-                "open-card",
-                "open-slot-1"
+                "open-title"
               ]
             },
             {
-              "displayName": "card 2",
+              "displayName": "item 1",
               "classes": [
-                "open-card",
-                "open-slot-2"
+                "open-row"
               ]
             },
             {
-              "displayName": "card 3",
+              "displayName": "item 2",
               "classes": [
-                "open-card",
-                "open-slot-3"
+                "open-row",
+                "open-row-short"
               ]
             },
             {
-              "displayName": "card 4 (opens)",
+              "displayName": "item 3",
               "classes": [
-                "open-card",
-                "open-slot-4",
-                "open-source"
+                "open-row"
               ]
             },
             {
-              "displayName": "card 5",
+              "displayName": "item 4",
               "classes": [
-                "open-card",
-                "open-slot-5"
+                "open-row",
+                "open-row-short"
               ]
             },
             {
-              "displayName": "card 6",
+              "displayName": "tools",
               "classes": [
-                "open-card",
-                "open-slot-6"
+                "open-tools"
               ]
             },
             {
-              "displayName": "backdrop",
+              "displayName": "close",
               "classes": [
-                "open-backdrop"
-              ]
-            },
-            {
-              "displayName": "dialog",
-              "classes": [
-                "open-dialog"
-              ],
-              "elements": [
-                {
-                  "displayName": "title",
-                  "classes": [
-                    "open-dialog-title"
-                  ]
-                },
-                {
-                  "displayName": "line 1",
-                  "classes": [
-                    "open-dialog-line"
-                  ]
-                },
-                {
-                  "displayName": "line 2",
-                  "classes": [
-                    "open-dialog-line"
-                  ]
-                },
-                {
-                  "displayName": "line 3",
-                  "classes": [
-                    "open-dialog-line",
-                    "open-dialog-line-short"
-                  ]
-                }
+                "open-x"
               ]
             }
           ]
         },
         {
-          "displayName": "note",
+          "displayName": "click 1",
           "classes": [
-            "open-note"
+            "open-ring",
+            "open-ring1"
+          ]
+        },
+        {
+          "displayName": "click 2",
+          "classes": [
+            "open-ring",
+            "open-ring2"
+          ]
+        },
+        {
+          "displayName": "pointer",
+          "classes": [
+            "open-cursor"
           ]
         }
       ]
     }
   ],
-  "css": "/* A note opens from its card (WordMe.sh, lib/morph.ts: growFromCard, shrinkToCard).\n   Timing: grows in 280 ms, shrinks back in 200 ms. Curve: cubic-bezier(0.2, 0, 0, 1).\n   The dialog sits at its final place and is drawn over the card: moved there and\n   scaled to its size from the top left corner, then let go (opacity 0.6 to 1 in,\n   1 to 0.4 out).\n   Rule: the dark backdrop fades over the same time and curve as the card. It never\n   snaps to dark.\n   One loop is 4 s: rest, open at 0.8 s (20% to 27%), stay open, close at 2.6 s\n   (65% to 70%), rest. */\n.open-scene {\n  width: 480px;\n  max-width: 90vw;\n  border-radius: 12px;\n  background: #ffffff;\n  box-shadow: 0 8px 24px rgba(15, 18, 28, 0.2);\n  overflow: hidden;\n}\n.open-stage {\n  position: relative;\n  height: 300px;\n  background: #f3f4f6;\n  overflow: hidden;\n}\n.open-note {\n  padding: 12px 16px;\n  border-top: 1px solid #dfe2e8;\n  color: #5b6272;\n  font-size: 12px;\n  line-height: 16px;\n}\n.open-note::before {\n  content: \"280 ms in, 200 ms out, cubic-bezier(0.2, 0, 0, 1)\";\n  display: block;\n  margin-bottom: 4px;\n  color: #1f2430;\n  font-weight: 600;\n}\n.open-note::after {\n  content: \"The backdrop fades in step with the card: same time, same curve. It never snaps to dark.\";\n}\n.open-card {\n  position: absolute;\n  width: 128px;\n  height: 84px;\n  box-sizing: border-box;\n  border: 1px solid #dfe2e8;\n  border-radius: 8px;\n  background: #ffffff;\n}\n.open-card::before {\n  content: \"\";\n  position: absolute;\n  left: 12px;\n  top: 12px;\n  width: 56px;\n  height: 6px;\n  border-radius: 3px;\n  background: #b9bfcb;\n}\n.open-slot-1 {\n  left: 32px;\n  top: 58px;\n}\n.open-slot-2 {\n  left: 176px;\n  top: 58px;\n}\n.open-slot-3 {\n  left: 320px;\n  top: 58px;\n}\n.open-slot-4 {\n  left: 32px;\n  top: 158px;\n}\n.open-slot-5 {\n  left: 176px;\n  top: 158px;\n}\n.open-slot-6 {\n  left: 320px;\n  top: 158px;\n}\n.open-source {\n  border-color: #4f6bed;\n}\n.open-backdrop {\n  position: absolute;\n  top: 0;\n  right: 0;\n  bottom: 0;\n  left: 0;\n  background: rgba(15, 18, 28, 0.55);\n  opacity: 0;\n  animation: open-backdrop-fade 4s linear infinite;\n}\n.open-dialog {\n  position: absolute;\n  left: 100px;\n  top: 50px;\n  width: 280px;\n  height: 200px;\n  box-sizing: border-box;\n  padding: 20px;\n  border-radius: 12px;\n  background: #ffffff;\n  box-shadow: 0 16px 40px rgba(15, 18, 28, 0.3);\n  transform-origin: top left;\n  opacity: 0;\n  animation: open-dialog-morph 4s linear infinite;\n}\n.open-dialog-title {\n  width: 120px;\n  height: 10px;\n  margin-bottom: 16px;\n  border-radius: 5px;\n  background: #8c94a6;\n}\n.open-dialog-line {\n  height: 6px;\n  margin-bottom: 10px;\n  border-radius: 3px;\n  background: #cfd3db;\n}\n.open-dialog-line-short {\n  width: 150px;\n}\n@keyframes open-dialog-morph {\n  0% { transform: translate(-68px, 108px) scale(0.457143, 0.42); opacity: 0; }\n  19.99% { transform: translate(-68px, 108px) scale(0.457143, 0.42); opacity: 0; }\n  20% { transform: translate(-68px, 108px) scale(0.457143, 0.42); opacity: 0.6; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  27% { transform: translate(0px, 0px) scale(1, 1); opacity: 1; }\n  65% { transform: translate(0px, 0px) scale(1, 1); opacity: 1; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  70% { transform: translate(-68px, 108px) scale(0.457143, 0.42); opacity: 0.4; }\n  70.01% { transform: translate(-68px, 108px) scale(0.457143, 0.42); opacity: 0; }\n  100% { transform: translate(-68px, 108px) scale(0.457143, 0.42); opacity: 0; }\n}\n@keyframes open-backdrop-fade {\n  0% { opacity: 0; }\n  20% { opacity: 0; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  27% { opacity: 1; }\n  65% { opacity: 1; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  70% { opacity: 0; }\n  100% { opacity: 0; }\n}\n"
+  "css": "/* A note opens from its card (WordMe.sh, lib/morph.ts: growFromCard, shrinkToCard).\n   The pointer presses a card; it lifts, and the note grows out of the card's own place and colour to the middle of\n   the window while the page dims over the same time and curve. Close shrinks it back into the card's place.\n   Here: 520 ms in, 380 ms out, cubic-bezier(0.2, 0, 0, 1) (the app: 280 in, 200 out, same curve; slower here so the eye can follow).\n   One loop is 7.2 s. */\n.open-scene {\n  position: relative;\n  width: 512px;\n  height: 308px;\n  border-radius: 16px;\n  background: linear-gradient(160deg, #fff7f0, #fdf1f6 60%, #f6f1ff);\n  box-shadow: 0 12px 32px rgba(43, 27, 61, 0.22);\n  overflow: hidden;\n  font-size: 0;\n}\n.open-bar {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 44px;\n  box-sizing: border-box;\n  border-bottom: 1px solid rgba(43, 27, 61, 0.1);\n  background: rgba(255, 255, 255, 0.6);\n}\n.open-bar::before {\n  content: \"\";\n  position: absolute;\n  left: 150px;\n  top: 10px;\n  width: 230px;\n  height: 24px;\n  border-radius: 12px;\n  background: rgba(43, 27, 61, 0.08);\n}\n.open-bar::after {\n  content: \"\";\n  position: absolute;\n  right: 14px;\n  top: 10px;\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n  background: linear-gradient(135deg, #ffb36b, #e0569b);\n}\n.open-cursor {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 16px;\n  height: 22px;\n  z-index: 20;\n  filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));\n  animation: open-cursor 7200ms linear infinite;\n}\n.open-cursor::before {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  background: #2b1b3d;\n  clip-path: polygon(0 0, 0 78%, 24% 60%, 42% 100%, 58% 92%, 40% 54%, 72% 54%);\n}\n.open-ring {\n  position: absolute;\n  width: 28px;\n  height: 28px;\n  margin: -14px 0 0 -14px;\n  border-radius: 50%;\n  border: 2px solid #e0569b;\n  box-sizing: border-box;\n  opacity: 0;\n  z-index: 19;\n  pointer-events: none;\n}\n.open-card {\n  position: absolute;\n  left: 0;\n  top: 0;\n  box-sizing: border-box;\n  border-radius: 10px;\n  border: 1px solid rgba(43, 27, 61, 0.12);\n  background: #ffffff;\n  box-shadow: 0 1px 2px rgba(43, 27, 61, 0.08);\n}\n.open-card::before {\n  content: \"\";\n  position: absolute;\n  left: 12px;\n  top: 12px;\n  width: 54%;\n  height: 7px;\n  border-radius: 4px;\n  background: rgba(43, 27, 61, 0.7);\n}\n.open-card::after {\n  content: \"\";\n  position: absolute;\n  left: 12px;\n  right: 18px;\n  top: 30px;\n  bottom: 12px;\n  background: repeating-linear-gradient(to bottom, rgba(43, 27, 61, 0.22) 0px, rgba(43, 27, 61, 0.22) 4px, transparent 4px, transparent 12px);\n  border-radius: 2px;\n  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 10px), transparent);\n  mask-image: linear-gradient(to bottom, #000 calc(100% - 10px), transparent);\n}\n.open-sun {\n  background: #ffefba;\n}\n.open-mint {\n  background: #d6f3dc;\n}\n.open-sky {\n  background: #d7eaff;\n}\n.open-rose {\n  background: #ffdce5;\n}\n.open-slate {\n  background: #e7e6f0;\n}\n.open-c1 {\n  transform: translate(20px, 64px);\n  width: 148px;\n  height: 96px;\n}\n.open-c2 {\n  transform: translate(182px, 64px);\n  width: 148px;\n  height: 124px;\n}\n.open-c3 {\n  transform: translate(344px, 64px);\n  width: 148px;\n  height: 82px;\n}\n.open-c4 {\n  transform: translate(20px, 174px);\n  width: 148px;\n  height: 110px;\n}\n.open-c5 {\n  transform: translate(182px, 202px);\n  width: 148px;\n  height: 82px;\n}\n.open-c6 {\n  transform: translate(344px, 160px);\n  width: 148px;\n  height: 110px;\n}\n.open-source {\n  animation: open-source 7200ms linear infinite;\n}\n.open-backdrop {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  background: rgba(30, 18, 44, 0.5);\n  opacity: 0;\n  z-index: 5;\n  animation: open-backdrop 7200ms linear infinite;\n}\n.open-dialog {\n  position: absolute;\n  left: 96px;\n  top: 36px;\n  width: 320px;\n  height: 236px;\n  box-sizing: border-box;\n  padding: 24px;\n  border-radius: 16px;\n  background: #ffefba;\n  border: 1px solid rgba(43, 27, 61, 0.12);\n  box-shadow: 0 20px 48px rgba(30, 18, 44, 0.35);\n  transform-origin: top left;\n  opacity: 0;\n  z-index: 6;\n  animation: open-dialog 7200ms linear infinite;\n}\n.open-title {\n  width: 150px;\n  height: 14px;\n  border-radius: 7px;\n  background: rgba(43, 27, 61, 0.75);\n  margin-bottom: 22px;\n}\n.open-row {\n  position: relative;\n  height: 14px;\n  margin-bottom: 14px;\n}\n.open-row::before {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 14px;\n  height: 14px;\n  box-sizing: border-box;\n  border-radius: 4px;\n  border: 2px solid rgba(43, 27, 61, 0.55);\n}\n.open-row::after {\n  content: \"\";\n  position: absolute;\n  left: 26px;\n  top: 4px;\n  width: 62%;\n  height: 6px;\n  border-radius: 3px;\n  background: rgba(43, 27, 61, 0.28);\n}\n.open-row-short::after {\n  width: 38%;\n}\n.open-x {\n  position: absolute;\n  right: 16px;\n  top: 16px;\n  width: 24px;\n  height: 24px;\n  border-radius: 8px;\n  animation: open-x 7200ms linear infinite;\n}\n.open-x::before {\n  content: \"\";\n  position: absolute;\n  left: 4px;\n  top: 11px;\n  width: 16px;\n  height: 2px;\n  border-radius: 1px;\n  background: #2b1b3d;\n  transform: rotate(45deg);\n}\n.open-x::after {\n  content: \"\";\n  position: absolute;\n  left: 4px;\n  top: 11px;\n  width: 16px;\n  height: 2px;\n  border-radius: 1px;\n  background: #2b1b3d;\n  transform: rotate(-45deg);\n}\n.open-tools {\n  position: absolute;\n  left: 24px;\n  bottom: 20px;\n  width: 112px;\n  height: 14px;\n  background: radial-gradient(circle at 7px 7px, rgba(43, 27, 61, 0.45) 6px, transparent 7px) 0 0 / 28px 14px repeat-x;\n}\n.open-ring1 {\n  left: 94px;\n  top: 229px;\n  animation: open-ring1 7200ms linear infinite;\n}\n.open-ring2 {\n  left: 388px;\n  top: 64px;\n  animation: open-ring2 7200ms linear infinite;\n}\n@keyframes open-cursor {\n  0% { transform: translate(430px, 262px) scale(1); }\n  6.94% { transform: translate(430px, 262px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  15.28% { transform: translate(90px, 224px) scale(1); }\n  16.67% { transform: translate(90px, 224px) scale(1); animation-timing-function: ease-out; }\n  17.92% { transform: translate(90px, 224px) scale(0.82); animation-timing-function: ease-out; }\n  19.86% { transform: translate(90px, 224px) scale(1); }\n  45.83% { transform: translate(90px, 224px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  54.86% { transform: translate(384px, 60px) scale(1); }\n  58.33% { transform: translate(384px, 60px) scale(1); animation-timing-function: ease-out; }\n  59.58% { transform: translate(384px, 60px) scale(0.82); animation-timing-function: ease-out; }\n  61.53% { transform: translate(384px, 60px) scale(1); }\n  68.06% { transform: translate(384px, 60px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  77.78% { transform: translate(430px, 262px) scale(1); }\n  100% { transform: translate(430px, 262px) scale(1); }\n}\n@keyframes open-ring1 {\n  0% { transform: scale(0.3); opacity: 0; }\n  16.67% { transform: scale(0.3); opacity: 0; animation-timing-function: ease-out; }\n  16.68% { transform: scale(0.3); opacity: 0.8; animation-timing-function: ease-out; }\n  23.35% { transform: scale(1.7); opacity: 0; }\n  23.61% { transform: scale(1.7); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  23.63% { transform: scale(0.3); opacity: 0; }\n  100% { transform: scale(0.3); opacity: 0; }\n}\n@keyframes open-ring2 {\n  0% { transform: scale(0.3); opacity: 0; }\n  58.33% { transform: scale(0.3); opacity: 0; animation-timing-function: ease-out; }\n  58.35% { transform: scale(0.3); opacity: 0.8; animation-timing-function: ease-out; }\n  65.01% { transform: scale(1.7); opacity: 0; }\n  65.28% { transform: scale(1.7); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  65.29% { transform: scale(0.3); opacity: 0; }\n  100% { transform: scale(0.3); opacity: 0; }\n}\n@keyframes open-source {\n  0% { transform: translate(20px, 174px) scale(1); box-shadow: 0 1px 2px rgba(43, 27, 61, 0.08); opacity: 1; }\n  13.89% { transform: translate(20px, 174px) scale(1); box-shadow: 0 1px 2px rgba(43, 27, 61, 0.08); opacity: 1; animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1); }\n  16.67% { transform: translate(20px, 171px) scale(1.02); box-shadow: 0 8px 18px rgba(43, 27, 61, 0.2); opacity: 1; }\n  18.06% { transform: translate(20px, 171px) scale(1.02); box-shadow: 0 8px 18px rgba(43, 27, 61, 0.2); opacity: 1; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  18.07% { transform: translate(20px, 171px) scale(1.02); box-shadow: 0 8px 18px rgba(43, 27, 61, 0.2); opacity: 0; }\n  64.99% { transform: translate(20px, 171px) scale(1.02); box-shadow: 0 8px 18px rgba(43, 27, 61, 0.2); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  65% { transform: translate(20px, 174px) scale(1); box-shadow: 0 1px 2px rgba(43, 27, 61, 0.08); opacity: 1; }\n  100% { transform: translate(20px, 174px) scale(1); box-shadow: 0 1px 2px rgba(43, 27, 61, 0.08); opacity: 1; }\n}\n@keyframes open-dialog {\n  0% { transform: translate(-76px, 138px) scale(0.4625, 0.4661); opacity: 0; border-radius: 24px; }\n  18.04% { transform: translate(-76px, 138px) scale(0.4625, 0.4661); opacity: 0; border-radius: 24px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  18.06% { transform: translate(-76px, 138px) scale(0.4625, 0.4661); opacity: 1; border-radius: 24px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  25.28% { transform: translate(0px, 0px) scale(1, 1); opacity: 1; border-radius: 16px; }\n  59.72% { transform: translate(0px, 0px) scale(1, 1); opacity: 1; border-radius: 16px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  65% { transform: translate(-76px, 138px) scale(0.4625, 0.4661); opacity: 1; border-radius: 24px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  65.01% { transform: translate(-76px, 138px) scale(0.4625, 0.4661); opacity: 0; border-radius: 24px; }\n  100% { transform: translate(-76px, 138px) scale(0.4625, 0.4661); opacity: 0; border-radius: 24px; }\n}\n@keyframes open-backdrop {\n  0% { opacity: 0; }\n  18.06% { opacity: 0; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  25.28% { opacity: 1; }\n  59.72% { opacity: 1; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  65% { opacity: 0; }\n  100% { opacity: 0; }\n}\n@keyframes open-x {\n  0% { background: rgba(43, 27, 61, 0); transform: scale(1); }\n  52.78% { background: rgba(43, 27, 61, 0); transform: scale(1); animation-timing-function: ease-out; }\n  55.56% { background: rgba(43, 27, 61, 0.1); transform: scale(1.15); }\n  58.33% { background: rgba(43, 27, 61, 0.1); transform: scale(1.15); animation-timing-function: ease-out; }\n  59.72% { background: rgba(43, 27, 61, 0.2); transform: scale(0.95); }\n  65.28% { background: rgba(43, 27, 61, 0.2); transform: scale(0.95); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  65.29% { background: rgba(43, 27, 61, 0); transform: scale(1); }\n  100% { background: rgba(43, 27, 61, 0); transform: scale(1); }\n}\n"
 }

@@ -4,69 +4,114 @@
   "url": "",
   "elements": [
     {
-      "displayName": "scene",
+      "displayName": "window",
       "classes": [
-        "flow-scene"
+        "list-scene"
       ],
       "elements": [
         {
-          "displayName": "stage",
+          "displayName": "top bar",
           "classes": [
-            "flow-stage"
+            "list-bar"
+          ]
+        },
+        {
+          "displayName": "layout button",
+          "classes": [
+            "list-button"
           ],
           "elements": [
             {
-              "displayName": "card 1",
+              "displayName": "grid icon",
               "classes": [
-                "flow-card",
-                "flow-card-1"
+                "list-icon",
+                "list-icon-grid"
               ]
             },
             {
-              "displayName": "card 2",
+              "displayName": "list icon",
               "classes": [
-                "flow-card",
-                "flow-card-2"
-              ]
-            },
-            {
-              "displayName": "card 3",
-              "classes": [
-                "flow-card",
-                "flow-card-3"
-              ]
-            },
-            {
-              "displayName": "card 4",
-              "classes": [
-                "flow-card",
-                "flow-card-4"
-              ]
-            },
-            {
-              "displayName": "card 5",
-              "classes": [
-                "flow-card",
-                "flow-card-5"
-              ]
-            },
-            {
-              "displayName": "card 6",
-              "classes": [
-                "flow-card",
-                "flow-card-6"
+                "list-icon",
+                "list-icon-list"
               ]
             }
           ]
         },
         {
-          "displayName": "note",
+          "displayName": "note 1",
           "classes": [
-            "flow-note"
+            "list-card",
+            "list-c1"
+          ]
+        },
+        {
+          "displayName": "note 2",
+          "classes": [
+            "list-card",
+            "list-c2",
+            "list-mint"
+          ]
+        },
+        {
+          "displayName": "note 3",
+          "classes": [
+            "list-card",
+            "list-c3",
+            "list-sky"
+          ]
+        },
+        {
+          "displayName": "note 4",
+          "classes": [
+            "list-card",
+            "list-c4",
+            "list-sun"
+          ]
+        },
+        {
+          "displayName": "note 5",
+          "classes": [
+            "list-card",
+            "list-c5",
+            "list-rose"
+          ]
+        },
+        {
+          "displayName": "note 6",
+          "classes": [
+            "list-card",
+            "list-c6",
+            "list-slate"
+          ]
+        },
+        {
+          "displayName": "foot fade",
+          "classes": [
+            "list-foot"
+          ]
+        },
+        {
+          "displayName": "click 1",
+          "classes": [
+            "list-ring",
+            "list-ring1"
+          ]
+        },
+        {
+          "displayName": "click 2",
+          "classes": [
+            "list-ring",
+            "list-ring2"
+          ]
+        },
+        {
+          "displayName": "pointer",
+          "classes": [
+            "list-cursor"
           ]
         }
       ]
     }
   ],
-  "css": "/* The notes re-flow from a grid to a list and back (WordMe.sh, App.css:\n   .dp-grid--placed .dp-grid__item; NoteGrid.tsx places every card with a transform).\n   Timing: 200 ms each way. Curve: ease. What moves: each card's transform, from its\n   place in the three columns to its place in one centred column.\n   Rule: every card is placed with a transform, so a new layout is only a new\n   transform and the card slides there. Its width changes at once; only its place\n   is animated.\n   One loop is 4 s: grid, to a list at 1 s (25% to 30%), stay, back at 2.8 s (70% to\n   75%), grid. */\n.flow-scene {\n  width: 480px;\n  max-width: 90vw;\n  border-radius: 12px;\n  background: #ffffff;\n  box-shadow: 0 8px 24px rgba(15, 18, 28, 0.2);\n  overflow: hidden;\n}\n.flow-stage {\n  position: relative;\n  height: 340px;\n  background: #f3f4f6;\n  overflow: hidden;\n}\n.flow-note {\n  padding: 12px 16px;\n  border-top: 1px solid #dfe2e8;\n  color: #5b6272;\n  font-size: 12px;\n  line-height: 16px;\n}\n.flow-note::before {\n  content: \"200 ms each way, ease, on every card's transform\";\n  display: block;\n  margin-bottom: 4px;\n  color: #1f2430;\n  font-weight: 600;\n}\n.flow-note::after {\n  content: \"Every card is placed with a transform, so a new layout is a new transform: the card slides there. Its width changes at once.\";\n}\n.flow-card {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 128px;\n  height: 40px;\n  box-sizing: border-box;\n  border: 1px solid #dfe2e8;\n  border-radius: 8px;\n  background: #ffffff;\n}\n.flow-card::before {\n  content: \"\";\n  position: absolute;\n  left: 12px;\n  top: 12px;\n  width: 56px;\n  height: 6px;\n  border-radius: 3px;\n  background: #b9bfcb;\n}\n.flow-card-1 {\n  transform: translate(32px, 122px);\n  animation: flow-card-1 4s linear infinite;\n}\n.flow-card-2 {\n  transform: translate(176px, 122px);\n  animation: flow-card-2 4s linear infinite;\n}\n.flow-card-3 {\n  transform: translate(320px, 122px);\n  animation: flow-card-3 4s linear infinite;\n}\n.flow-card-4 {\n  transform: translate(32px, 178px);\n  animation: flow-card-4 4s linear infinite;\n}\n.flow-card-5 {\n  transform: translate(176px, 178px);\n  animation: flow-card-5 4s linear infinite;\n}\n.flow-card-6 {\n  transform: translate(320px, 178px);\n  animation: flow-card-6 4s linear infinite;\n}\n@keyframes flow-card-1 {\n  0% { transform: translate(32px, 122px); width: 128px; }\n  24.99% { transform: translate(32px, 122px); width: 128px; }\n  25% { transform: translate(32px, 122px); width: 240px; animation-timing-function: ease; }\n  30% { transform: translate(120px, 30px); width: 240px; }\n  69.99% { transform: translate(120px, 30px); width: 240px; }\n  70% { transform: translate(120px, 30px); width: 128px; animation-timing-function: ease; }\n  75% { transform: translate(32px, 122px); width: 128px; }\n  100% { transform: translate(32px, 122px); width: 128px; }\n}\n@keyframes flow-card-2 {\n  0% { transform: translate(176px, 122px); width: 128px; }\n  24.99% { transform: translate(176px, 122px); width: 128px; }\n  25% { transform: translate(176px, 122px); width: 240px; animation-timing-function: ease; }\n  30% { transform: translate(120px, 78px); width: 240px; }\n  69.99% { transform: translate(120px, 78px); width: 240px; }\n  70% { transform: translate(120px, 78px); width: 128px; animation-timing-function: ease; }\n  75% { transform: translate(176px, 122px); width: 128px; }\n  100% { transform: translate(176px, 122px); width: 128px; }\n}\n@keyframes flow-card-3 {\n  0% { transform: translate(320px, 122px); width: 128px; }\n  24.99% { transform: translate(320px, 122px); width: 128px; }\n  25% { transform: translate(320px, 122px); width: 240px; animation-timing-function: ease; }\n  30% { transform: translate(120px, 126px); width: 240px; }\n  69.99% { transform: translate(120px, 126px); width: 240px; }\n  70% { transform: translate(120px, 126px); width: 128px; animation-timing-function: ease; }\n  75% { transform: translate(320px, 122px); width: 128px; }\n  100% { transform: translate(320px, 122px); width: 128px; }\n}\n@keyframes flow-card-4 {\n  0% { transform: translate(32px, 178px); width: 128px; }\n  24.99% { transform: translate(32px, 178px); width: 128px; }\n  25% { transform: translate(32px, 178px); width: 240px; animation-timing-function: ease; }\n  30% { transform: translate(120px, 174px); width: 240px; }\n  69.99% { transform: translate(120px, 174px); width: 240px; }\n  70% { transform: translate(120px, 174px); width: 128px; animation-timing-function: ease; }\n  75% { transform: translate(32px, 178px); width: 128px; }\n  100% { transform: translate(32px, 178px); width: 128px; }\n}\n@keyframes flow-card-5 {\n  0% { transform: translate(176px, 178px); width: 128px; }\n  24.99% { transform: translate(176px, 178px); width: 128px; }\n  25% { transform: translate(176px, 178px); width: 240px; animation-timing-function: ease; }\n  30% { transform: translate(120px, 222px); width: 240px; }\n  69.99% { transform: translate(120px, 222px); width: 240px; }\n  70% { transform: translate(120px, 222px); width: 128px; animation-timing-function: ease; }\n  75% { transform: translate(176px, 178px); width: 128px; }\n  100% { transform: translate(176px, 178px); width: 128px; }\n}\n@keyframes flow-card-6 {\n  0% { transform: translate(320px, 178px); width: 128px; }\n  24.99% { transform: translate(320px, 178px); width: 128px; }\n  25% { transform: translate(320px, 178px); width: 240px; animation-timing-function: ease; }\n  30% { transform: translate(120px, 270px); width: 240px; }\n  69.99% { transform: translate(120px, 270px); width: 240px; }\n  70% { transform: translate(120px, 270px); width: 128px; animation-timing-function: ease; }\n  75% { transform: translate(320px, 178px); width: 128px; }\n  100% { transform: translate(320px, 178px); width: 128px; }\n}\n"
+  "css": "/* Grid to list (WordMe.sh, the top bar's layout button; lib/morph.ts: rememberAllPlaces, flyToNewPlaces).\n   The button's four squares turn into three bars, and every note slides from its column to its row in one centred\n   list, widening as it goes, each a moment after the one before. Pressed again, they go back to their columns.\n   Here: 520 ms, cubic-bezier(0.2, 0, 0, 1), notes 45 ms apart (the app: 200 ms; slower here so the eye can follow). One loop is 6.8 s. */\n.list-scene {\n  position: relative;\n  width: 512px;\n  height: 322px;\n  border-radius: 16px;\n  background: linear-gradient(160deg, #fff7f0, #fdf1f6 60%, #f6f1ff);\n  box-shadow: 0 12px 32px rgba(43, 27, 61, 0.22);\n  overflow: hidden;\n  font-size: 0;\n}\n.list-bar {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 44px;\n  box-sizing: border-box;\n  border-bottom: 1px solid rgba(43, 27, 61, 0.1);\n  background: rgba(255, 255, 255, 0.6);\n}\n.list-bar::before {\n  content: \"\";\n  position: absolute;\n  left: 150px;\n  top: 10px;\n  width: 230px;\n  height: 24px;\n  border-radius: 12px;\n  background: rgba(43, 27, 61, 0.08);\n}\n.list-bar::after {\n  content: \"\";\n  position: absolute;\n  right: 14px;\n  top: 10px;\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n  background: linear-gradient(135deg, #ffb36b, #e0569b);\n}\n.list-cursor {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 16px;\n  height: 22px;\n  z-index: 20;\n  filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));\n  animation: list-cursor 6800ms linear infinite;\n}\n.list-cursor::before {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  background: #2b1b3d;\n  clip-path: polygon(0 0, 0 78%, 24% 60%, 42% 100%, 58% 92%, 40% 54%, 72% 54%);\n}\n.list-ring {\n  position: absolute;\n  width: 28px;\n  height: 28px;\n  margin: -14px 0 0 -14px;\n  border-radius: 50%;\n  border: 2px solid #e0569b;\n  box-sizing: border-box;\n  opacity: 0;\n  z-index: 19;\n  pointer-events: none;\n}\n.list-card {\n  position: absolute;\n  left: 0;\n  top: 0;\n  box-sizing: border-box;\n  border-radius: 10px;\n  border: 1px solid rgba(43, 27, 61, 0.12);\n  background: #ffffff;\n  box-shadow: 0 1px 2px rgba(43, 27, 61, 0.08);\n}\n.list-card::before {\n  content: \"\";\n  position: absolute;\n  left: 12px;\n  top: 12px;\n  width: 54%;\n  height: 7px;\n  border-radius: 4px;\n  background: rgba(43, 27, 61, 0.7);\n}\n.list-card::after {\n  content: \"\";\n  position: absolute;\n  left: 12px;\n  right: 18px;\n  top: 30px;\n  bottom: 12px;\n  background: repeating-linear-gradient(to bottom, rgba(43, 27, 61, 0.22) 0px, rgba(43, 27, 61, 0.22) 4px, transparent 4px, transparent 12px);\n  border-radius: 2px;\n  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 10px), transparent);\n  mask-image: linear-gradient(to bottom, #000 calc(100% - 10px), transparent);\n}\n.list-sun {\n  background: #ffefba;\n}\n.list-mint {\n  background: #d6f3dc;\n}\n.list-sky {\n  background: #d7eaff;\n}\n.list-rose {\n  background: #ffdce5;\n}\n.list-slate {\n  background: #e7e6f0;\n}\n.list-button {\n  position: absolute;\n  left: 430px;\n  top: 8px;\n  width: 28px;\n  height: 28px;\n  border-radius: 8px;\n  animation: list-button 6800ms linear infinite;\n}\n.list-icon {\n  position: absolute;\n  left: 7px;\n  top: 7px;\n  width: 14px;\n  height: 14px;\n}\n.list-icon-grid {\n  background: linear-gradient(#2b1b3d, #2b1b3d) 0 0 / 6px 6px no-repeat, linear-gradient(#2b1b3d, #2b1b3d) 8px 0 / 6px 6px no-repeat, linear-gradient(#2b1b3d, #2b1b3d) 0 8px / 6px 6px no-repeat, linear-gradient(#2b1b3d, #2b1b3d) 8px 8px / 6px 6px no-repeat;\n  animation: list-icon-grid 6800ms linear infinite;\n}\n.list-icon-list {\n  background: linear-gradient(#2b1b3d, #2b1b3d) 0 1px / 14px 2px no-repeat, linear-gradient(#2b1b3d, #2b1b3d) 0 6px / 14px 2px no-repeat, linear-gradient(#2b1b3d, #2b1b3d) 0 11px / 14px 2px no-repeat;\n  opacity: 0;\n  animation: list-icon-list 6800ms linear infinite;\n}\n@keyframes list-icon-grid {\n  0% { opacity: 1; transform: rotate(0deg) scale(1); }\n  18.38% { opacity: 1; transform: rotate(0deg) scale(1); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  22.21% { opacity: 0; transform: rotate(90deg) scale(0.5); }\n  57.35% { opacity: 0; transform: rotate(90deg) scale(0.5); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  61.18% { opacity: 1; transform: rotate(0deg) scale(1); }\n  100% { opacity: 1; transform: rotate(0deg) scale(1); }\n}\n@keyframes list-icon-list {\n  0% { opacity: 0; transform: rotate(-90deg) scale(0.5); }\n  18.38% { opacity: 0; transform: rotate(-90deg) scale(0.5); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  22.21% { opacity: 1; transform: rotate(0deg) scale(1); }\n  57.35% { opacity: 1; transform: rotate(0deg) scale(1); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  61.18% { opacity: 0; transform: rotate(-90deg) scale(0.5); }\n  100% { opacity: 0; transform: rotate(-90deg) scale(0.5); }\n}\n.list-c1 {\n  animation: list-c1 6800ms linear infinite;\n}\n.list-c2 {\n  animation: list-c2 6800ms linear infinite;\n}\n.list-c3 {\n  animation: list-c3 6800ms linear infinite;\n}\n.list-c4 {\n  animation: list-c4 6800ms linear infinite;\n}\n.list-c5 {\n  animation: list-c5 6800ms linear infinite;\n}\n.list-c6 {\n  animation: list-c6 6800ms linear infinite;\n}\n@keyframes list-c1 {\n  0% { transform: translate(20px, 64px); width: 148px; height: 96px; }\n  18.97% { transform: translate(20px, 64px); width: 148px; height: 96px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  26.62% { transform: translate(100px, 64px); width: 312px; height: 58px; }\n  61.25% { transform: translate(100px, 64px); width: 312px; height: 58px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  68.9% { transform: translate(20px, 64px); width: 148px; height: 96px; }\n  100% { transform: translate(20px, 64px); width: 148px; height: 96px; }\n}\n@keyframes list-c2 {\n  0% { transform: translate(182px, 64px); width: 148px; height: 124px; }\n  19.63% { transform: translate(182px, 64px); width: 148px; height: 124px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  27.28% { transform: translate(100px, 134px); width: 312px; height: 70px; }\n  60.59% { transform: translate(100px, 134px); width: 312px; height: 70px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  68.24% { transform: translate(182px, 64px); width: 148px; height: 124px; }\n  100% { transform: translate(182px, 64px); width: 148px; height: 124px; }\n}\n@keyframes list-c3 {\n  0% { transform: translate(344px, 64px); width: 148px; height: 82px; }\n  20.29% { transform: translate(344px, 64px); width: 148px; height: 82px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  27.94% { transform: translate(100px, 216px); width: 312px; height: 46px; }\n  59.93% { transform: translate(100px, 216px); width: 312px; height: 46px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  67.57% { transform: translate(344px, 64px); width: 148px; height: 82px; }\n  100% { transform: translate(344px, 64px); width: 148px; height: 82px; }\n}\n@keyframes list-c4 {\n  0% { transform: translate(20px, 174px); width: 148px; height: 110px; }\n  20.96% { transform: translate(20px, 174px); width: 148px; height: 110px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  28.6% { transform: translate(100px, 274px); width: 312px; height: 58px; }\n  59.26% { transform: translate(100px, 274px); width: 312px; height: 58px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  66.91% { transform: translate(20px, 174px); width: 148px; height: 110px; }\n  100% { transform: translate(20px, 174px); width: 148px; height: 110px; }\n}\n@keyframes list-c5 {\n  0% { transform: translate(182px, 202px); width: 148px; height: 82px; }\n  21.62% { transform: translate(182px, 202px); width: 148px; height: 82px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  29.26% { transform: translate(100px, 344px); width: 312px; height: 46px; }\n  58.6% { transform: translate(100px, 344px); width: 312px; height: 46px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  66.25% { transform: translate(182px, 202px); width: 148px; height: 82px; }\n  100% { transform: translate(182px, 202px); width: 148px; height: 82px; }\n}\n@keyframes list-c6 {\n  0% { transform: translate(344px, 160px); width: 148px; height: 110px; }\n  22.28% { transform: translate(344px, 160px); width: 148px; height: 110px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  29.93% { transform: translate(100px, 402px); width: 312px; height: 58px; }\n  57.94% { transform: translate(100px, 402px); width: 312px; height: 58px; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  65.59% { transform: translate(344px, 160px); width: 148px; height: 110px; }\n  100% { transform: translate(344px, 160px); width: 148px; height: 110px; }\n}\n.list-foot {\n  position: absolute;\n  left: 0;\n  bottom: 0;\n  width: 100%;\n  height: 36px;\n  background: linear-gradient(to bottom, rgba(250, 241, 248, 0), #f9f1f8);\n  z-index: 3;\n}\n.list-ring1 {\n  left: 444px;\n  top: 22px;\n  animation: list-ring1 6800ms linear infinite;\n}\n.list-ring2 {\n  left: 444px;\n  top: 22px;\n  animation: list-ring2 6800ms linear infinite;\n}\n@keyframes list-cursor {\n  0% { transform: translate(262px, 262px) scale(1); }\n  5.88% { transform: translate(262px, 262px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  15.44% { transform: translate(440px, 18px) scale(1); }\n  17.5% { transform: translate(440px, 18px) scale(1); animation-timing-function: ease-out; }\n  18.82% { transform: translate(440px, 18px) scale(0.82); animation-timing-function: ease-out; }\n  20.88% { transform: translate(440px, 18px) scale(1); }\n  56.47% { transform: translate(440px, 18px) scale(1); animation-timing-function: ease-out; }\n  57.79% { transform: translate(440px, 18px) scale(0.82); animation-timing-function: ease-out; }\n  59.85% { transform: translate(440px, 18px) scale(1); }\n  76.47% { transform: translate(440px, 18px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  86.76% { transform: translate(262px, 262px) scale(1); }\n  100% { transform: translate(262px, 262px) scale(1); }\n}\n@keyframes list-ring1 {\n  0% { transform: scale(0.3); opacity: 0; }\n  18.38% { transform: scale(0.3); opacity: 0; animation-timing-function: ease-out; }\n  18.4% { transform: scale(0.3); opacity: 0.8; animation-timing-function: ease-out; }\n  25.46% { transform: scale(1.7); opacity: 0; }\n  25.74% { transform: scale(1.7); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  25.75% { transform: scale(0.3); opacity: 0; }\n  100% { transform: scale(0.3); opacity: 0; }\n}\n@keyframes list-ring2 {\n  0% { transform: scale(0.3); opacity: 0; }\n  57.35% { transform: scale(0.3); opacity: 0; animation-timing-function: ease-out; }\n  57.37% { transform: scale(0.3); opacity: 0.8; animation-timing-function: ease-out; }\n  64.43% { transform: scale(1.7); opacity: 0; }\n  64.71% { transform: scale(1.7); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  64.72% { transform: scale(0.3); opacity: 0; }\n  100% { transform: scale(0.3); opacity: 0; }\n}\n@keyframes list-button {\n  0% { background: rgba(43, 27, 61, 0); }\n  13.97% { background: rgba(43, 27, 61, 0); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  16.18% { background: rgba(43, 27, 61, 0.08); }\n  17.5% { background: rgba(43, 27, 61, 0.08); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  18.68% { background: rgba(43, 27, 61, 0.18); }\n  20.15% { background: rgba(43, 27, 61, 0.18); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  23.09% { background: rgba(43, 27, 61, 0.08); }\n  56.47% { background: rgba(43, 27, 61, 0.08); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  57.65% { background: rgba(43, 27, 61, 0.18); }\n  59.12% { background: rgba(43, 27, 61, 0.18); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  62.06% { background: rgba(43, 27, 61, 0.08); }\n  76.47% { background: rgba(43, 27, 61, 0.08); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }\n  79.41% { background: rgba(43, 27, 61, 0); }\n  100% { background: rgba(43, 27, 61, 0); }\n}\n"
 }
