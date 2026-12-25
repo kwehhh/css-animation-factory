@@ -1,0 +1,168 @@
+{
+  "author": "UnfocusedDrive",
+  "title": "Done card holds, then fades",
+  "url": "https://design.nurvus.ai/",
+  "elements": [
+    {
+      "displayName": "window",
+      "classes": [
+        "done-scene"
+      ],
+      "elements": [
+        {
+          "displayName": "top bar",
+          "classes": [
+            "done-bar"
+          ]
+        },
+        {
+          "displayName": "Download",
+          "classes": [
+            "done-get"
+          ]
+        },
+        {
+          "displayName": "row 1",
+          "classes": [
+            "done-row",
+            "done-r1"
+          ]
+        },
+        {
+          "displayName": "row 2",
+          "classes": [
+            "done-row",
+            "done-r2"
+          ]
+        },
+        {
+          "displayName": "row 3",
+          "classes": [
+            "done-row",
+            "done-r3"
+          ]
+        },
+        {
+          "displayName": "row 4",
+          "classes": [
+            "done-row",
+            "done-r4"
+          ]
+        },
+        {
+          "displayName": "card (rises, holds, fades)",
+          "classes": [
+            "done-card"
+          ],
+          "elements": [
+            {
+              "displayName": "mark",
+              "classes": [
+                "done-tile"
+              ],
+              "elements": [
+                {
+                  "displayName": "arrow (on its way)",
+                  "tag": "svg",
+                  "classes": [
+                    "done-mark",
+                    "done-arrow"
+                  ],
+                  "attributes": {
+                    "viewBox": "0 0 16 16",
+                    "width": "16",
+                    "height": "16"
+                  },
+                  "elements": [
+                    {
+                      "displayName": "arrow (on its way) line",
+                      "tag": "path",
+                      "classes": [],
+                      "attributes": {
+                        "d": "M8 3v9M4.5 8.5L8 12l3.5-3.5"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "displayName": "check (done)",
+                  "tag": "svg",
+                  "classes": [
+                    "done-mark",
+                    "done-tick"
+                  ],
+                  "attributes": {
+                    "viewBox": "0 0 16 16",
+                    "width": "16",
+                    "height": "16"
+                  },
+                  "elements": [
+                    {
+                      "displayName": "check (done) line",
+                      "tag": "path",
+                      "classes": [],
+                      "attributes": {
+                        "d": "M3 8.5l3.2 3.2L13 5"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "displayName": "name",
+              "tag": "span",
+              "classes": [
+                "done-name"
+              ]
+            },
+            {
+              "displayName": "status: on its way",
+              "tag": "span",
+              "classes": [
+                "done-status",
+                "done-going"
+              ]
+            },
+            {
+              "displayName": "status: done",
+              "tag": "span",
+              "classes": [
+                "done-status",
+                "done-finished"
+              ]
+            },
+            {
+              "displayName": "bar",
+              "classes": [
+                "done-track"
+              ],
+              "elements": [
+                {
+                  "displayName": "bar fill",
+                  "classes": [
+                    "done-fill"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "click 1",
+          "classes": [
+            "done-ring",
+            "done-ring1"
+          ]
+        },
+        {
+          "displayName": "pointer",
+          "classes": [
+            "done-cursor"
+          ]
+        }
+      ]
+    }
+  ],
+  "css": "/* Done card holds, then fades (NURVUS: TransferCard, DownloadCard, UploadCard). A card floats over the page while\n   something comes down: it rises 16px and fades in, and its bar glides to each new share. Done, the bar is full, the mark\n   turns to a check and the words say so; the card stays 1.5 seconds, long enough to see it finish and short enough not to\n   sit over the page, then fades out, dropping back 8px.\n   In and out: 250 ms, cubic-bezier(0.2, 0.8, 0.2, 1). Bar: 300 ms a step, same curve. Hold: 1500 ms. One loop is 5 s.\n   Less motion asked for: it fades in and out without moving, and the bar is at its value. */\n.done-scene {\n  position: relative;\n  width: 512px;\n  height: 288px;\n  border-radius: 16px;\n  background: linear-gradient(160deg, #fff7f0, #fdf1f6 60%, #f6f1ff);\n  box-shadow: 0 12px 32px rgba(43, 27, 61, 0.22);\n  overflow: hidden;\n  font-size: 0;\n}\n.done-bar {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 48px;\n  box-sizing: border-box;\n  border-bottom: 1px solid rgba(43, 27, 61, 0.1);\n  background: rgba(255, 255, 255, 0.6);\n}\n.done-bar::before {\n  content: \"\";\n  position: absolute;\n  left: 16px;\n  top: 16px;\n  width: 96px;\n  height: 16px;\n  border-radius: 8px;\n  background: rgba(43, 27, 61, 0.14);\n}\n.done-bar::after {\n  content: \"\";\n  position: absolute;\n  right: 16px;\n  top: 12px;\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n  background: linear-gradient(135deg, #ffb36b, #e0569b);\n}\n.done-cursor {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 16px;\n  height: 22px;\n  z-index: 20;\n  filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));\n  animation: done-cursor 5000ms linear infinite;\n}\n.done-cursor::before {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  background: #2b1b3d;\n  clip-path: polygon(0 0, 0 78%, 24% 60%, 42% 100%, 58% 92%, 40% 54%, 72% 54%);\n}\n.done-ring {\n  position: absolute;\n  width: 28px;\n  height: 28px;\n  margin: -14px 0 0 -14px;\n  border-radius: 50%;\n  border: 2px solid #e0569b;\n  box-sizing: border-box;\n  opacity: 0;\n  z-index: 19;\n  pointer-events: none;\n}\n.done-get::after {\n  content: \"Download\";\n  font: 600 13px/16px Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  color: #ffffff;\n}\n.done-row {\n  position: absolute;\n  left: 16px;\n  width: 480px;\n  height: 32px;\n  box-sizing: border-box;\n  border-radius: 8px;\n  border: 1px solid rgba(43, 27, 61, 0.1);\n  background: rgba(255, 255, 255, 0.7);\n}\n.done-row::after {\n  content: \"\";\n  position: absolute;\n  left: 12px;\n  top: 12px;\n  width: 36%;\n  height: 6px;\n  border-radius: 3px;\n  background: rgba(43, 27, 61, 0.26);\n}\n.done-r1 {\n  top: 112px;\n}\n.done-r2 {\n  top: 152px;\n}\n.done-r3 {\n  top: 192px;\n}\n.done-r4 {\n  top: 232px;\n}\n.done-tile {\n  position: absolute;\n  left: 16px;\n  top: 16px;\n  width: 48px;\n  height: 48px;\n  border-radius: 8px;\n  background: rgba(43, 27, 61, 0.06);\n}\n.done-mark {\n  position: absolute;\n  left: 12px;\n  top: 12px;\n  width: 24px;\n  height: 24px;\n  fill: none;\n  stroke-width: 1.5;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n.done-name {\n  position: absolute;\n  left: 80px;\n  top: 16px;\n}\n.done-name::after {\n  content: \"photos.zip\";\n  font: 600 13px/16px Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  color: #2b1b3d;\n  white-space: nowrap;\n}\n.done-status {\n  position: absolute;\n  left: 80px;\n  top: 36px;\n}\n.done-going::after {\n  content: \"Downloading\";\n  font: 500 12px/16px Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  color: rgba(43, 27, 61, 0.6);\n  white-space: nowrap;\n}\n.done-finished::after {\n  content: \"Done\";\n  font: 500 12px/16px Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  color: #1f8a5b;\n  white-space: nowrap;\n}\n.done-track {\n  position: absolute;\n  left: 80px;\n  top: 60px;\n  width: 160px;\n  height: 4px;\n  border-radius: 2px;\n  background: rgba(43, 27, 61, 0.12);\n  overflow: hidden;\n}\n.done-get {\n  position: absolute;\n  left: 16px;\n  top: 64px;\n  width: 112px;\n  height: 32px;\n  border-radius: 8px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  animation: done-get 5000ms linear infinite;\n}\n@keyframes done-get {\n  0% { background: #6f4bd8; }\n  16% { background: #6f4bd8; animation-timing-function: ease-out; }\n  17.8% { background: #4f33a8; animation-timing-function: ease-out; }\n  22.2% { background: #6f4bd8; }\n  100% { background: #6f4bd8; }\n}\n.done-card {\n  position: absolute;\n  left: 240px;\n  top: 192px;\n  width: 256px;\n  height: 80px;\n  border-radius: 12px;\n  background: #ffffff;\n  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);\n  z-index: 6;\n  opacity: 0;\n  animation: done-card 5000ms linear infinite;\n}\n@keyframes done-card {\n  0% { opacity: 0; transform: translateY(16px); }\n  16% { opacity: 0; transform: translateY(16px); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  21% { opacity: 1; transform: translateY(0px); }\n  84% { opacity: 1; transform: translateY(0px); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  89% { opacity: 0; transform: translateY(8px); }\n  91% { opacity: 0; transform: translateY(8px); animation-timing-function: linear; }\n  91.02% { opacity: 0; transform: translateY(16px); }\n  100% { opacity: 0; transform: translateY(16px); }\n}\n.done-fill {\n  width: 100%;\n  height: 100%;\n  transform-origin: left center;\n  transform: scaleX(0);\n  background: #6f4bd8;\n  animation: done-fill 5000ms linear infinite;\n}\n@keyframes done-fill {\n  0% { transform: scaleX(0); background: #6f4bd8; }\n  24% { transform: scaleX(0); background: #6f4bd8; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  30% { transform: scaleX(0.25); background: #6f4bd8; }\n  32% { transform: scaleX(0.25); background: #6f4bd8; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  38% { transform: scaleX(0.5); background: #6f4bd8; }\n  40% { transform: scaleX(0.5); background: #6f4bd8; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  46% { transform: scaleX(0.75); background: #6f4bd8; }\n  48% { transform: scaleX(0.75); background: #6f4bd8; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  54% { transform: scaleX(1); background: #6f4bd8; animation-timing-function: linear; }\n  54.02% { transform: scaleX(1); background: #1f8a5b; }\n  91% { transform: scaleX(1); background: #1f8a5b; animation-timing-function: linear; }\n  91.02% { transform: scaleX(0); background: #6f4bd8; }\n  100% { transform: scaleX(0); background: #6f4bd8; }\n}\n.done-arrow {\n  stroke: #6f4bd8;\n  opacity: 1;\n  animation: done-arrow 5000ms linear infinite;\n}\n@keyframes done-arrow {\n  0% { opacity: 1; }\n  54% { opacity: 1; animation-timing-function: linear; }\n  54.02% { opacity: 0; }\n  91% { opacity: 0; animation-timing-function: linear; }\n  91.02% { opacity: 1; }\n  100% { opacity: 1; }\n}\n.done-tick {\n  stroke: #1f8a5b;\n  opacity: 0;\n  animation: done-tick 5000ms linear infinite;\n}\n@keyframes done-tick {\n  0% { opacity: 0; }\n  54% { opacity: 0; animation-timing-function: linear; }\n  54.02% { opacity: 1; }\n  91% { opacity: 1; animation-timing-function: linear; }\n  91.02% { opacity: 0; }\n  100% { opacity: 0; }\n}\n.done-going {\n  opacity: 1;\n  animation: done-going 5000ms linear infinite;\n}\n@keyframes done-going {\n  0% { opacity: 1; }\n  54% { opacity: 1; animation-timing-function: linear; }\n  54.02% { opacity: 0; }\n  91% { opacity: 0; animation-timing-function: linear; }\n  91.02% { opacity: 1; }\n  100% { opacity: 1; }\n}\n.done-finished {\n  opacity: 0;\n  animation: done-finished 5000ms linear infinite;\n}\n@keyframes done-finished {\n  0% { opacity: 0; }\n  54% { opacity: 0; animation-timing-function: linear; }\n  54.02% { opacity: 1; }\n  91% { opacity: 1; animation-timing-function: linear; }\n  91.02% { opacity: 0; }\n  100% { opacity: 0; }\n}\n.done-ring1 {\n  left: 72px;\n  top: 80px;\n  animation: done-ring1 5000ms linear infinite;\n}\n@keyframes done-ring1 {\n  0% { transform: scale(0.3); opacity: 0; }\n  16% { transform: scale(0.3); opacity: 0; animation-timing-function: linear; }\n  16.02% { transform: scale(0.3); opacity: 0.8; animation-timing-function: ease-out; }\n  25.62% { transform: scale(1.7); opacity: 0; }\n  26% { transform: scale(1.7); opacity: 0; animation-timing-function: linear; }\n  26.02% { transform: scale(0.3); opacity: 0; }\n  100% { transform: scale(0.3); opacity: 0; }\n}\n@keyframes done-cursor {\n  0% { transform: translate(296px, 148px) scale(1); }\n  3% { transform: translate(296px, 148px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  14% { transform: translate(68px, 76px) scale(1); }\n  16% { transform: translate(68px, 76px) scale(1); animation-timing-function: ease-out; }\n  17.8% { transform: translate(68px, 76px) scale(0.82); animation-timing-function: ease-out; }\n  20.6% { transform: translate(68px, 76px) scale(1); }\n  24% { transform: translate(68px, 76px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  36% { transform: translate(296px, 148px) scale(1); }\n  100% { transform: translate(296px, 148px) scale(1); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .done-cursor,\n  .done-ring { animation: none; opacity: 0; }\n  .done-card { animation-name: done-card-still; }\n  @keyframes done-card-still {\n    0% { opacity: 0; }\n    16% { opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    21% { opacity: 1; }\n    84% { opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    89% { opacity: 0; }\n    100% { opacity: 0; }\n  }\n  .done-fill { animation-name: done-fill-still; }\n  @keyframes done-fill-still {\n    0% { transform: scaleX(0); background: #6f4bd8; }\n    24% { transform: scaleX(0); background: #6f4bd8; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    24.02% { transform: scaleX(0.25); background: #6f4bd8; }\n    32% { transform: scaleX(0.25); background: #6f4bd8; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    32.02% { transform: scaleX(0.5); background: #6f4bd8; }\n    40% { transform: scaleX(0.5); background: #6f4bd8; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    40.02% { transform: scaleX(0.75); background: #6f4bd8; }\n    48% { transform: scaleX(0.75); background: #6f4bd8; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    48.02% { transform: scaleX(1); background: #6f4bd8; }\n    54% { transform: scaleX(1); background: #6f4bd8; animation-timing-function: linear; }\n    54.02% { transform: scaleX(1); background: #1f8a5b; }\n    91% { transform: scaleX(1); background: #1f8a5b; animation-timing-function: linear; }\n    91.02% { transform: scaleX(0); background: #6f4bd8; }\n    100% { transform: scaleX(0); background: #6f4bd8; }\n  }\n}\n"
+}

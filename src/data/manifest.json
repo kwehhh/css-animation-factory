@@ -15,6 +15,7 @@
     "grow-from-the-button.json",
     "picture-opens-from-thumbnail.json",
     "copied-in-the-field.json",
-    "toast-fades-away.json"
+    "toast-fades-away.json",
+    "done-card-holds-then-fades.json"
   ]
 }
