@@ -1,0 +1,226 @@
+{
+  "author": "UnfocusedDrive",
+  "title": "Float up",
+  "url": "https://design.nurvus.ai/",
+  "elements": [
+    {
+      "displayName": "window",
+      "classes": [
+        "float-scene"
+      ],
+      "elements": [
+        {
+          "displayName": "top bar",
+          "classes": [
+            "float-bar"
+          ]
+        },
+        {
+          "displayName": "tab: Notes",
+          "classes": [
+            "float-tab",
+            "float-tab1"
+          ]
+        },
+        {
+          "displayName": "tab: Lists",
+          "classes": [
+            "float-tab",
+            "float-tab2"
+          ]
+        },
+        {
+          "displayName": "note 1 (rises)",
+          "classes": [
+            "float-item",
+            "float-a1"
+          ],
+          "elements": [
+            {
+              "displayName": "note 1 (fades)",
+              "classes": [
+                "float-card",
+                "float-size",
+                "float-sun",
+                "float-a1-fade"
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "note 2 (rises)",
+          "classes": [
+            "float-item",
+            "float-a2"
+          ],
+          "elements": [
+            {
+              "displayName": "note 2 (fades)",
+              "classes": [
+                "float-card",
+                "float-size",
+                "float-mint",
+                "float-a2-fade"
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "note 3 (rises)",
+          "classes": [
+            "float-item",
+            "float-a3"
+          ],
+          "elements": [
+            {
+              "displayName": "note 3 (fades)",
+              "classes": [
+                "float-card",
+                "float-size",
+                "float-sky",
+                "float-a3-fade"
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "note 4 (rises)",
+          "classes": [
+            "float-item",
+            "float-a4"
+          ],
+          "elements": [
+            {
+              "displayName": "note 4 (fades)",
+              "classes": [
+                "float-card",
+                "float-size",
+                "float-rose",
+                "float-a4-fade"
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "note 5 (rises)",
+          "classes": [
+            "float-item",
+            "float-a5"
+          ],
+          "elements": [
+            {
+              "displayName": "note 5 (fades)",
+              "classes": [
+                "float-card",
+                "float-size",
+                "float-slate",
+                "float-a5-fade"
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "row 1 (rises)",
+          "classes": [
+            "float-item",
+            "float-b1"
+          ],
+          "elements": [
+            {
+              "displayName": "row 1 (fades)",
+              "classes": [
+                "float-row",
+                "float-b1-fade"
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "row 2 (rises)",
+          "classes": [
+            "float-item",
+            "float-b2"
+          ],
+          "elements": [
+            {
+              "displayName": "row 2 (fades)",
+              "classes": [
+                "float-row",
+                "float-b2-fade"
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "row 3 (rises)",
+          "classes": [
+            "float-item",
+            "float-b3"
+          ],
+          "elements": [
+            {
+              "displayName": "row 3 (fades)",
+              "classes": [
+                "float-row",
+                "float-b3-fade"
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "row 4 (rises)",
+          "classes": [
+            "float-item",
+            "float-b4"
+          ],
+          "elements": [
+            {
+              "displayName": "row 4 (fades)",
+              "classes": [
+                "float-row",
+                "float-b4-fade"
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "row 5 (rises)",
+          "classes": [
+            "float-item",
+            "float-b5"
+          ],
+          "elements": [
+            {
+              "displayName": "row 5 (fades)",
+              "classes": [
+                "float-row",
+                "float-b5-fade"
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "click 1",
+          "classes": [
+            "float-ring",
+            "float-ring1"
+          ]
+        },
+        {
+          "displayName": "click 2",
+          "classes": [
+            "float-ring",
+            "float-ring2"
+          ]
+        },
+        {
+          "displayName": "pointer",
+          "classes": [
+            "float-cursor"
+          ]
+        }
+      ]
+    }
+  ],
+  "css": "/* Float up (NURVUS: floatUp, useFloatUp, the nurvus-float-up class). Content comes into view by rising 28px into place as it\n   fades in, once: a page's sections as they are scrolled to, a view's content when a tab changes (as here).\n   The fade is even; the rise is fast at first and settles long, so it reads as floating, not sliding.\n   Things that arrive together follow one another 80 ms apart; the fifth and later go with the fourth, so nobody waits for content.\n   700 ms, the rise on cubic-bezier(0.22, 1, 0.36, 1), the fade on ease. One loop is 6.4 s.\n   Less motion asked for: everything is simply there. */\n.float-scene {\n  position: relative;\n  width: 512px;\n  height: 300px;\n  border-radius: 16px;\n  background: linear-gradient(160deg, #fff7f0, #fdf1f6 60%, #f6f1ff);\n  box-shadow: 0 12px 32px rgba(43, 27, 61, 0.22);\n  overflow: hidden;\n  font-size: 0;\n}\n.float-bar {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 48px;\n  box-sizing: border-box;\n  border-bottom: 1px solid rgba(43, 27, 61, 0.1);\n  background: rgba(255, 255, 255, 0.6);\n}\n.float-bar::after {\n  content: \"\";\n  position: absolute;\n  right: 16px;\n  top: 12px;\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n  background: linear-gradient(135deg, #ffb36b, #e0569b);\n}\n.float-cursor {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 16px;\n  height: 22px;\n  z-index: 20;\n  filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));\n  animation: float-cursor 6400ms linear infinite;\n}\n.float-cursor::before {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  background: #2b1b3d;\n  clip-path: polygon(0 0, 0 78%, 24% 60%, 42% 100%, 58% 92%, 40% 54%, 72% 54%);\n}\n.float-ring {\n  position: absolute;\n  width: 28px;\n  height: 28px;\n  margin: -14px 0 0 -14px;\n  border-radius: 50%;\n  border: 2px solid #e0569b;\n  box-sizing: border-box;\n  opacity: 0;\n  z-index: 19;\n  pointer-events: none;\n}\n.float-tab {\n  position: absolute;\n  top: 8px;\n  width: 72px;\n  height: 32px;\n  border-radius: 8px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.float-tab::after {\n  font: 600 13px/16px Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  color: #2b1b3d;\n}\n.float-tab1::after {\n  content: \"Notes\";\n}\n.float-tab2::after {\n  content: \"Lists\";\n}\n.float-item {\n  position: absolute;\n  left: 0;\n  top: 0;\n}\n.float-card {\n  box-sizing: border-box;\n  border-radius: 12px;\n  border: 1px solid rgba(43, 27, 61, 0.12);\n  background: #ffffff;\n  box-shadow: 0 1px 2px rgba(43, 27, 61, 0.08);\n}\n.float-card::before {\n  content: \"\";\n  position: absolute;\n  left: 12px;\n  top: 12px;\n  width: 54%;\n  height: 8px;\n  border-radius: 4px;\n  background: rgba(43, 27, 61, 0.7);\n}\n.float-card::after {\n  content: \"\";\n  position: absolute;\n  left: 12px;\n  right: 16px;\n  top: 32px;\n  bottom: 12px;\n  background: repeating-linear-gradient(to bottom, rgba(43, 27, 61, 0.22) 0px, rgba(43, 27, 61, 0.22) 4px, transparent 4px, transparent 12px);\n  border-radius: 2px;\n}\n.float-sun {\n  background: #ffefba;\n}\n.float-mint {\n  background: #d6f3dc;\n}\n.float-sky {\n  background: #d7eaff;\n}\n.float-rose {\n  background: #ffdce5;\n}\n.float-slate {\n  background: #e7e6f0;\n}\n.float-size {\n  position: relative;\n  width: 152px;\n  height: 104px;\n}\n.float-row {\n  position: relative;\n  width: 480px;\n  height: 36px;\n  box-sizing: border-box;\n  border-radius: 8px;\n  border: 1px solid rgba(43, 27, 61, 0.12);\n  background: #ffffff;\n}\n.float-row::before {\n  content: \"\";\n  position: absolute;\n  left: 12px;\n  top: 9px;\n  width: 16px;\n  height: 16px;\n  box-sizing: border-box;\n  border-radius: 4px;\n  border: 2px solid rgba(43, 27, 61, 0.55);\n}\n.float-row::after {\n  content: \"\";\n  position: absolute;\n  left: 40px;\n  top: 14px;\n  width: 44%;\n  height: 6px;\n  border-radius: 3px;\n  background: rgba(43, 27, 61, 0.28);\n}\n.float-tab1 {\n  left: 16px;\n  animation: float-tab1 6400ms linear infinite;\n}\n@keyframes float-tab1 {\n  0% { background: rgba(43, 27, 61, 0.1); }\n  14.0625% { background: rgba(43, 27, 61, 0.1); animation-timing-function: linear; }\n  14.078125% { background: rgba(43, 27, 61, 0); }\n  54.6875% { background: rgba(43, 27, 61, 0); animation-timing-function: linear; }\n  54.703125% { background: rgba(43, 27, 61, 0.1); }\n  100% { background: rgba(43, 27, 61, 0.1); }\n}\n.float-tab2 {\n  left: 96px;\n  animation: float-tab2 6400ms linear infinite;\n}\n@keyframes float-tab2 {\n  0% { background: rgba(43, 27, 61, 0); }\n  14.0625% { background: rgba(43, 27, 61, 0); animation-timing-function: linear; }\n  14.078125% { background: rgba(43, 27, 61, 0.1); }\n  54.6875% { background: rgba(43, 27, 61, 0.1); animation-timing-function: linear; }\n  54.703125% { background: rgba(43, 27, 61, 0); }\n  100% { background: rgba(43, 27, 61, 0); }\n}\n.float-a1 {\n  transform: translate(16px, 64px);\n  animation: float-a1 6400ms linear infinite;\n}\n@keyframes float-a1 {\n  0% { transform: translate(16px, 64px); }\n  14.0625% { transform: translate(16px, 64px); animation-timing-function: linear; }\n  14.078125% { transform: translate(16px, 92px); }\n  54.6875% { transform: translate(16px, 92px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }\n  65.625% { transform: translate(16px, 64px); }\n  100% { transform: translate(16px, 64px); }\n}\n.float-a1-fade {\n  opacity: 1;\n  animation: float-a1-fade 6400ms linear infinite;\n}\n@keyframes float-a1-fade {\n  0% { opacity: 1; }\n  14.0625% { opacity: 1; animation-timing-function: linear; }\n  14.078125% { opacity: 0; }\n  54.6875% { opacity: 0; animation-timing-function: ease; }\n  65.625% { opacity: 1; }\n  100% { opacity: 1; }\n}\n.float-a2 {\n  transform: translate(180px, 64px);\n  animation: float-a2 6400ms linear infinite;\n}\n@keyframes float-a2 {\n  0% { transform: translate(180px, 64px); }\n  14.0625% { transform: translate(180px, 64px); animation-timing-function: linear; }\n  14.078125% { transform: translate(180px, 92px); }\n  55.9375% { transform: translate(180px, 92px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }\n  66.875% { transform: translate(180px, 64px); }\n  100% { transform: translate(180px, 64px); }\n}\n.float-a2-fade {\n  opacity: 1;\n  animation: float-a2-fade 6400ms linear infinite;\n}\n@keyframes float-a2-fade {\n  0% { opacity: 1; }\n  14.0625% { opacity: 1; animation-timing-function: linear; }\n  14.078125% { opacity: 0; }\n  55.9375% { opacity: 0; animation-timing-function: ease; }\n  66.875% { opacity: 1; }\n  100% { opacity: 1; }\n}\n.float-a3 {\n  transform: translate(344px, 64px);\n  animation: float-a3 6400ms linear infinite;\n}\n@keyframes float-a3 {\n  0% { transform: translate(344px, 64px); }\n  14.0625% { transform: translate(344px, 64px); animation-timing-function: linear; }\n  14.078125% { transform: translate(344px, 92px); }\n  57.1875% { transform: translate(344px, 92px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }\n  68.125% { transform: translate(344px, 64px); }\n  100% { transform: translate(344px, 64px); }\n}\n.float-a3-fade {\n  opacity: 1;\n  animation: float-a3-fade 6400ms linear infinite;\n}\n@keyframes float-a3-fade {\n  0% { opacity: 1; }\n  14.0625% { opacity: 1; animation-timing-function: linear; }\n  14.078125% { opacity: 0; }\n  57.1875% { opacity: 0; animation-timing-function: ease; }\n  68.125% { opacity: 1; }\n  100% { opacity: 1; }\n}\n.float-a4 {\n  transform: translate(16px, 180px);\n  animation: float-a4 6400ms linear infinite;\n}\n@keyframes float-a4 {\n  0% { transform: translate(16px, 180px); }\n  14.0625% { transform: translate(16px, 180px); animation-timing-function: linear; }\n  14.078125% { transform: translate(16px, 208px); }\n  58.4375% { transform: translate(16px, 208px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }\n  69.375% { transform: translate(16px, 180px); }\n  100% { transform: translate(16px, 180px); }\n}\n.float-a4-fade {\n  opacity: 1;\n  animation: float-a4-fade 6400ms linear infinite;\n}\n@keyframes float-a4-fade {\n  0% { opacity: 1; }\n  14.0625% { opacity: 1; animation-timing-function: linear; }\n  14.078125% { opacity: 0; }\n  58.4375% { opacity: 0; animation-timing-function: ease; }\n  69.375% { opacity: 1; }\n  100% { opacity: 1; }\n}\n.float-a5 {\n  transform: translate(180px, 180px);\n  animation: float-a5 6400ms linear infinite;\n}\n@keyframes float-a5 {\n  0% { transform: translate(180px, 180px); }\n  14.0625% { transform: translate(180px, 180px); animation-timing-function: linear; }\n  14.078125% { transform: translate(180px, 208px); }\n  58.4375% { transform: translate(180px, 208px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }\n  69.375% { transform: translate(180px, 180px); }\n  100% { transform: translate(180px, 180px); }\n}\n.float-a5-fade {\n  opacity: 1;\n  animation: float-a5-fade 6400ms linear infinite;\n}\n@keyframes float-a5-fade {\n  0% { opacity: 1; }\n  14.0625% { opacity: 1; animation-timing-function: linear; }\n  14.078125% { opacity: 0; }\n  58.4375% { opacity: 0; animation-timing-function: ease; }\n  69.375% { opacity: 1; }\n  100% { opacity: 1; }\n}\n.float-b1 {\n  transform: translate(16px, 92px);\n  animation: float-b1 6400ms linear infinite;\n}\n@keyframes float-b1 {\n  0% { transform: translate(16px, 92px); }\n  14.0625% { transform: translate(16px, 92px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }\n  25% { transform: translate(16px, 64px); }\n  54.6875% { transform: translate(16px, 64px); animation-timing-function: linear; }\n  54.703125% { transform: translate(16px, 92px); }\n  100% { transform: translate(16px, 92px); }\n}\n.float-b1-fade {\n  opacity: 0;\n  animation: float-b1-fade 6400ms linear infinite;\n}\n@keyframes float-b1-fade {\n  0% { opacity: 0; }\n  14.0625% { opacity: 0; animation-timing-function: ease; }\n  25% { opacity: 1; }\n  54.6875% { opacity: 1; animation-timing-function: linear; }\n  54.703125% { opacity: 0; }\n  100% { opacity: 0; }\n}\n.float-b2 {\n  transform: translate(16px, 136px);\n  animation: float-b2 6400ms linear infinite;\n}\n@keyframes float-b2 {\n  0% { transform: translate(16px, 136px); }\n  15.3125% { transform: translate(16px, 136px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }\n  26.25% { transform: translate(16px, 108px); }\n  54.6875% { transform: translate(16px, 108px); animation-timing-function: linear; }\n  54.703125% { transform: translate(16px, 136px); }\n  100% { transform: translate(16px, 136px); }\n}\n.float-b2-fade {\n  opacity: 0;\n  animation: float-b2-fade 6400ms linear infinite;\n}\n@keyframes float-b2-fade {\n  0% { opacity: 0; }\n  15.3125% { opacity: 0; animation-timing-function: ease; }\n  26.25% { opacity: 1; }\n  54.6875% { opacity: 1; animation-timing-function: linear; }\n  54.703125% { opacity: 0; }\n  100% { opacity: 0; }\n}\n.float-b3 {\n  transform: translate(16px, 180px);\n  animation: float-b3 6400ms linear infinite;\n}\n@keyframes float-b3 {\n  0% { transform: translate(16px, 180px); }\n  16.5625% { transform: translate(16px, 180px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }\n  27.5% { transform: translate(16px, 152px); }\n  54.6875% { transform: translate(16px, 152px); animation-timing-function: linear; }\n  54.703125% { transform: translate(16px, 180px); }\n  100% { transform: translate(16px, 180px); }\n}\n.float-b3-fade {\n  opacity: 0;\n  animation: float-b3-fade 6400ms linear infinite;\n}\n@keyframes float-b3-fade {\n  0% { opacity: 0; }\n  16.5625% { opacity: 0; animation-timing-function: ease; }\n  27.5% { opacity: 1; }\n  54.6875% { opacity: 1; animation-timing-function: linear; }\n  54.703125% { opacity: 0; }\n  100% { opacity: 0; }\n}\n.float-b4 {\n  transform: translate(16px, 224px);\n  animation: float-b4 6400ms linear infinite;\n}\n@keyframes float-b4 {\n  0% { transform: translate(16px, 224px); }\n  17.8125% { transform: translate(16px, 224px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }\n  28.75% { transform: translate(16px, 196px); }\n  54.6875% { transform: translate(16px, 196px); animation-timing-function: linear; }\n  54.703125% { transform: translate(16px, 224px); }\n  100% { transform: translate(16px, 224px); }\n}\n.float-b4-fade {\n  opacity: 0;\n  animation: float-b4-fade 6400ms linear infinite;\n}\n@keyframes float-b4-fade {\n  0% { opacity: 0; }\n  17.8125% { opacity: 0; animation-timing-function: ease; }\n  28.75% { opacity: 1; }\n  54.6875% { opacity: 1; animation-timing-function: linear; }\n  54.703125% { opacity: 0; }\n  100% { opacity: 0; }\n}\n.float-b5 {\n  transform: translate(16px, 268px);\n  animation: float-b5 6400ms linear infinite;\n}\n@keyframes float-b5 {\n  0% { transform: translate(16px, 268px); }\n  17.8125% { transform: translate(16px, 268px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }\n  28.75% { transform: translate(16px, 240px); }\n  54.6875% { transform: translate(16px, 240px); animation-timing-function: linear; }\n  54.703125% { transform: translate(16px, 268px); }\n  100% { transform: translate(16px, 268px); }\n}\n.float-b5-fade {\n  opacity: 0;\n  animation: float-b5-fade 6400ms linear infinite;\n}\n@keyframes float-b5-fade {\n  0% { opacity: 0; }\n  17.8125% { opacity: 0; animation-timing-function: ease; }\n  28.75% { opacity: 1; }\n  54.6875% { opacity: 1; animation-timing-function: linear; }\n  54.703125% { opacity: 0; }\n  100% { opacity: 0; }\n}\n.float-ring1 {\n  left: 132px;\n  top: 24px;\n  animation: float-ring1 6400ms linear infinite;\n}\n@keyframes float-ring1 {\n  0% { transform: scale(0.3); opacity: 0; }\n  14.0625% { transform: scale(0.3); opacity: 0; animation-timing-function: linear; }\n  14.078125% { transform: scale(0.3); opacity: 0.8; animation-timing-function: ease-out; }\n  21.578125% { transform: scale(1.7); opacity: 0; }\n  21.875% { transform: scale(1.7); opacity: 0; animation-timing-function: linear; }\n  21.890625% { transform: scale(0.3); opacity: 0; }\n  100% { transform: scale(0.3); opacity: 0; }\n}\n.float-ring2 {\n  left: 52px;\n  top: 24px;\n  animation: float-ring2 6400ms linear infinite;\n}\n@keyframes float-ring2 {\n  0% { transform: scale(0.3); opacity: 0; }\n  54.6875% { transform: scale(0.3); opacity: 0; animation-timing-function: linear; }\n  54.703125% { transform: scale(0.3); opacity: 0.8; animation-timing-function: ease-out; }\n  62.203125% { transform: scale(1.7); opacity: 0; }\n  62.5% { transform: scale(1.7); opacity: 0; animation-timing-function: linear; }\n  62.515625% { transform: scale(0.3); opacity: 0; }\n  100% { transform: scale(0.3); opacity: 0; }\n}\n@keyframes float-cursor {\n  0% { transform: translate(408px, 244px) scale(1); }\n  3.90625% { transform: translate(408px, 244px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  12.5% { transform: translate(128px, 20px) scale(1); }\n  14.0625% { transform: translate(128px, 20px) scale(1); animation-timing-function: ease-out; }\n  15.46875% { transform: translate(128px, 20px) scale(0.82); animation-timing-function: ease-out; }\n  17.65625% { transform: translate(128px, 20px) scale(1); }\n  44.53125% { transform: translate(128px, 20px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  53.125% { transform: translate(48px, 20px) scale(1); }\n  54.6875% { transform: translate(48px, 20px) scale(1); animation-timing-function: ease-out; }\n  56.09375% { transform: translate(48px, 20px) scale(0.82); animation-timing-function: ease-out; }\n  58.28125% { transform: translate(48px, 20px) scale(1); }\n  70.3125% { transform: translate(48px, 20px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  80.46875% { transform: translate(408px, 244px) scale(1); }\n  100% { transform: translate(408px, 244px) scale(1); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .float-cursor,\n  .float-ring { animation: none; opacity: 0; }\n  .float-a1 { animation-name: float-a1-still; }\n  @keyframes float-a1-still {\n    0% { transform: translate(16px, 64px); }\n    100% { transform: translate(16px, 64px); }\n  }\n  .float-a1-fade { animation-name: float-a1-fade-still; }\n  @keyframes float-a1-fade-still {\n    0% { opacity: 1; }\n    14.0625% { opacity: 1; animation-timing-function: linear; }\n    14.078125% { opacity: 0; }\n    54.6875% { opacity: 0; animation-timing-function: linear; }\n    54.703125% { opacity: 1; }\n    100% { opacity: 1; }\n  }\n  .float-a2 { animation-name: float-a2-still; }\n  @keyframes float-a2-still {\n    0% { transform: translate(180px, 64px); }\n    100% { transform: translate(180px, 64px); }\n  }\n  .float-a2-fade { animation-name: float-a2-fade-still; }\n  @keyframes float-a2-fade-still {\n    0% { opacity: 1; }\n    14.0625% { opacity: 1; animation-timing-function: linear; }\n    14.078125% { opacity: 0; }\n    54.6875% { opacity: 0; animation-timing-function: linear; }\n    54.703125% { opacity: 1; }\n    100% { opacity: 1; }\n  }\n  .float-a3 { animation-name: float-a3-still; }\n  @keyframes float-a3-still {\n    0% { transform: translate(344px, 64px); }\n    100% { transform: translate(344px, 64px); }\n  }\n  .float-a3-fade { animation-name: float-a3-fade-still; }\n  @keyframes float-a3-fade-still {\n    0% { opacity: 1; }\n    14.0625% { opacity: 1; animation-timing-function: linear; }\n    14.078125% { opacity: 0; }\n    54.6875% { opacity: 0; animation-timing-function: linear; }\n    54.703125% { opacity: 1; }\n    100% { opacity: 1; }\n  }\n  .float-a4 { animation-name: float-a4-still; }\n  @keyframes float-a4-still {\n    0% { transform: translate(16px, 180px); }\n    100% { transform: translate(16px, 180px); }\n  }\n  .float-a4-fade { animation-name: float-a4-fade-still; }\n  @keyframes float-a4-fade-still {\n    0% { opacity: 1; }\n    14.0625% { opacity: 1; animation-timing-function: linear; }\n    14.078125% { opacity: 0; }\n    54.6875% { opacity: 0; animation-timing-function: linear; }\n    54.703125% { opacity: 1; }\n    100% { opacity: 1; }\n  }\n  .float-a5 { animation-name: float-a5-still; }\n  @keyframes float-a5-still {\n    0% { transform: translate(180px, 180px); }\n    100% { transform: translate(180px, 180px); }\n  }\n  .float-a5-fade { animation-name: float-a5-fade-still; }\n  @keyframes float-a5-fade-still {\n    0% { opacity: 1; }\n    14.0625% { opacity: 1; animation-timing-function: linear; }\n    14.078125% { opacity: 0; }\n    54.6875% { opacity: 0; animation-timing-function: linear; }\n    54.703125% { opacity: 1; }\n    100% { opacity: 1; }\n  }\n  .float-b1 { animation-name: float-b1-still; }\n  @keyframes float-b1-still {\n    0% { transform: translate(16px, 64px); }\n    100% { transform: translate(16px, 64px); }\n  }\n  .float-b1-fade { animation-name: float-b1-fade-still; }\n  @keyframes float-b1-fade-still {\n    0% { opacity: 0; }\n    14.0625% { opacity: 0; animation-timing-function: linear; }\n    14.078125% { opacity: 1; }\n    54.6875% { opacity: 1; animation-timing-function: linear; }\n    54.703125% { opacity: 0; }\n    100% { opacity: 0; }\n  }\n  .float-b2 { animation-name: float-b2-still; }\n  @keyframes float-b2-still {\n    0% { transform: translate(16px, 108px); }\n    100% { transform: translate(16px, 108px); }\n  }\n  .float-b2-fade { animation-name: float-b2-fade-still; }\n  @keyframes float-b2-fade-still {\n    0% { opacity: 0; }\n    14.0625% { opacity: 0; animation-timing-function: linear; }\n    14.078125% { opacity: 1; }\n    54.6875% { opacity: 1; animation-timing-function: linear; }\n    54.703125% { opacity: 0; }\n    100% { opacity: 0; }\n  }\n  .float-b3 { animation-name: float-b3-still; }\n  @keyframes float-b3-still {\n    0% { transform: translate(16px, 152px); }\n    100% { transform: translate(16px, 152px); }\n  }\n  .float-b3-fade { animation-name: float-b3-fade-still; }\n  @keyframes float-b3-fade-still {\n    0% { opacity: 0; }\n    14.0625% { opacity: 0; animation-timing-function: linear; }\n    14.078125% { opacity: 1; }\n    54.6875% { opacity: 1; animation-timing-function: linear; }\n    54.703125% { opacity: 0; }\n    100% { opacity: 0; }\n  }\n  .float-b4 { animation-name: float-b4-still; }\n  @keyframes float-b4-still {\n    0% { transform: translate(16px, 196px); }\n    100% { transform: translate(16px, 196px); }\n  }\n  .float-b4-fade { animation-name: float-b4-fade-still; }\n  @keyframes float-b4-fade-still {\n    0% { opacity: 0; }\n    14.0625% { opacity: 0; animation-timing-function: linear; }\n    14.078125% { opacity: 1; }\n    54.6875% { opacity: 1; animation-timing-function: linear; }\n    54.703125% { opacity: 0; }\n    100% { opacity: 0; }\n  }\n  .float-b5 { animation-name: float-b5-still; }\n  @keyframes float-b5-still {\n    0% { transform: translate(16px, 240px); }\n    100% { transform: translate(16px, 240px); }\n  }\n  .float-b5-fade { animation-name: float-b5-fade-still; }\n  @keyframes float-b5-fade-still {\n    0% { opacity: 0; }\n    14.0625% { opacity: 0; animation-timing-function: linear; }\n    14.078125% { opacity: 1; }\n    54.6875% { opacity: 1; animation-timing-function: linear; }\n    54.703125% { opacity: 0; }\n    100% { opacity: 0; }\n  }\n}\n"
+}
