@@ -1,0 +1,110 @@
+{
+  "author": "UnfocusedDrive",
+  "title": "Grow from the button",
+  "url": "https://design.nurvus.ai/",
+  "elements": [
+    {
+      "displayName": "window",
+      "classes": [
+        "pop-scene"
+      ],
+      "elements": [
+        {
+          "displayName": "top bar",
+          "classes": [
+            "pop-bar"
+          ]
+        },
+        {
+          "displayName": "menu button",
+          "classes": [
+            "pop-button"
+          ]
+        },
+        {
+          "displayName": "note 1",
+          "classes": [
+            "pop-card",
+            "pop-size",
+            "pop-c1"
+          ]
+        },
+        {
+          "displayName": "note 2",
+          "classes": [
+            "pop-card",
+            "pop-size",
+            "pop-c2",
+            "pop-mint"
+          ]
+        },
+        {
+          "displayName": "note 3",
+          "classes": [
+            "pop-card",
+            "pop-size",
+            "pop-c3",
+            "pop-sky"
+          ]
+        },
+        {
+          "displayName": "popup (grows from its top right)",
+          "classes": [
+            "pop-menu"
+          ],
+          "elements": [
+            {
+              "displayName": "Rename",
+              "classes": [
+                "pop-item",
+                "pop-i1"
+              ]
+            },
+            {
+              "displayName": "Duplicate",
+              "classes": [
+                "pop-item",
+                "pop-i2"
+              ]
+            },
+            {
+              "displayName": "Share",
+              "classes": [
+                "pop-item",
+                "pop-i3"
+              ]
+            },
+            {
+              "displayName": "Delete",
+              "classes": [
+                "pop-item",
+                "pop-i4"
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "click 1",
+          "classes": [
+            "pop-ring",
+            "pop-ring1"
+          ]
+        },
+        {
+          "displayName": "click 2",
+          "classes": [
+            "pop-ring",
+            "pop-ring2"
+          ]
+        },
+        {
+          "displayName": "pointer",
+          "classes": [
+            "pop-cursor"
+          ]
+        }
+      ]
+    }
+  ],
+  "css": "/* Grow from the button (NURVUS: Dropdown, and the nurvus-pop-in / nurvus-pop-out classes for an app's own popups).\n   A popup that opens from a button grows out of it: from 65% of its size to whole, with a fade, from the corner nearest\n   the button (here its top right). 65% is far enough to see where it came from and near enough that its words never zoom.\n   Open: 180 ms, cubic-bezier(0.2, 0.8, 0.2, 1). Close: the same, backwards, 150 ms, ease-in. One loop is 4 s.\n   Less motion asked for: it fades without growing. */\n.pop-scene {\n  position: relative;\n  width: 512px;\n  height: 224px;\n  border-radius: 16px;\n  background: linear-gradient(160deg, #fff7f0, #fdf1f6 60%, #f6f1ff);\n  box-shadow: 0 12px 32px rgba(43, 27, 61, 0.22);\n  overflow: hidden;\n  font-size: 0;\n}\n.pop-bar {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 48px;\n  box-sizing: border-box;\n  border-bottom: 1px solid rgba(43, 27, 61, 0.1);\n  background: rgba(255, 255, 255, 0.6);\n}\n.pop-bar::before {\n  content: \"\";\n  position: absolute;\n  left: 16px;\n  top: 16px;\n  width: 96px;\n  height: 16px;\n  border-radius: 8px;\n  background: rgba(43, 27, 61, 0.14);\n}\n.pop-cursor {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 16px;\n  height: 22px;\n  z-index: 20;\n  filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));\n  animation: pop-cursor 4000ms linear infinite;\n}\n.pop-cursor::before {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  background: #2b1b3d;\n  clip-path: polygon(0 0, 0 78%, 24% 60%, 42% 100%, 58% 92%, 40% 54%, 72% 54%);\n}\n.pop-ring {\n  position: absolute;\n  width: 28px;\n  height: 28px;\n  margin: -14px 0 0 -14px;\n  border-radius: 50%;\n  border: 2px solid #e0569b;\n  box-sizing: border-box;\n  opacity: 0;\n  z-index: 19;\n  pointer-events: none;\n}\n.pop-button::after {\n  content: \"\";\n  position: absolute;\n  left: 6px;\n  top: 14px;\n  width: 20px;\n  height: 4px;\n  background: radial-gradient(circle at 2px 2px, #2b1b3d 2px, transparent 2.5px) 0 0 / 8px 4px repeat-x;\n}\n.pop-card {\n  box-sizing: border-box;\n  border-radius: 12px;\n  border: 1px solid rgba(43, 27, 61, 0.12);\n  background: #ffffff;\n  box-shadow: 0 1px 2px rgba(43, 27, 61, 0.08);\n}\n.pop-card::before {\n  content: \"\";\n  position: absolute;\n  left: 12px;\n  top: 12px;\n  width: 54%;\n  height: 8px;\n  border-radius: 4px;\n  background: rgba(43, 27, 61, 0.7);\n}\n.pop-card::after {\n  content: \"\";\n  position: absolute;\n  left: 12px;\n  right: 16px;\n  top: 32px;\n  bottom: 12px;\n  background: repeating-linear-gradient(to bottom, rgba(43, 27, 61, 0.22) 0px, rgba(43, 27, 61, 0.22) 4px, transparent 4px, transparent 12px);\n  border-radius: 2px;\n}\n.pop-sun {\n  background: #ffefba;\n}\n.pop-mint {\n  background: #d6f3dc;\n}\n.pop-sky {\n  background: #d7eaff;\n}\n.pop-rose {\n  background: #ffdce5;\n}\n.pop-slate {\n  background: #e7e6f0;\n}\n.pop-size {\n  position: absolute;\n  top: 64px;\n  width: 152px;\n  height: 128px;\n}\n.pop-c1 {\n  left: 16px;\n}\n.pop-c2 {\n  left: 180px;\n}\n.pop-c3 {\n  left: 344px;\n}\n.pop-item {\n  height: 32px;\n  border-radius: 8px;\n  display: flex;\n  align-items: center;\n  padding: 0 12px;\n}\n.pop-item::after {\n  font: 500 13px/16px Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  color: #2b1b3d;\n}\n.pop-i1::after {\n  content: \"Rename\";\n}\n.pop-i2::after {\n  content: \"Duplicate\";\n}\n.pop-i3::after {\n  content: \"Share\";\n}\n.pop-i4::after {\n  content: \"Delete\";\n}\n.pop-button {\n  position: absolute;\n  left: 464px;\n  top: 8px;\n  width: 32px;\n  height: 32px;\n  border-radius: 8px;\n  animation: pop-button 4000ms linear infinite;\n}\n@keyframes pop-button {\n  0% { background: rgba(43, 27, 61, 0); }\n  22.5% { background: rgba(43, 27, 61, 0); animation-timing-function: ease-out; }\n  24.75% { background: rgba(43, 27, 61, 0.14); }\n  72.5% { background: rgba(43, 27, 61, 0.14); animation-timing-function: ease-out; }\n  78.5% { background: rgba(43, 27, 61, 0); }\n  100% { background: rgba(43, 27, 61, 0); }\n}\n.pop-menu {\n  position: absolute;\n  left: 312px;\n  top: 48px;\n  width: 184px;\n  box-sizing: border-box;\n  padding: 8px;\n  border-radius: 12px;\n  background: #ffffff;\n  border: 1px solid rgba(43, 27, 61, 0.12);\n  box-shadow: 0 12px 32px rgba(30, 18, 44, 0.24);\n  transform-origin: top right;\n  z-index: 6;\n  opacity: 0;\n  animation: pop-menu 4000ms linear infinite;\n}\n@keyframes pop-menu {\n  0% { opacity: 0; transform: scale(0.65); }\n  22.5% { opacity: 0; transform: scale(0.65); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  27% { opacity: 1; transform: scale(1); }\n  72.5% { opacity: 1; transform: scale(1); animation-timing-function: ease-in; }\n  76.25% { opacity: 0; transform: scale(0.65); }\n  100% { opacity: 0; transform: scale(0.65); }\n}\n.pop-ring1 {\n  left: 480px;\n  top: 24px;\n  animation: pop-ring1 4000ms linear infinite;\n}\n@keyframes pop-ring1 {\n  0% { transform: scale(0.3); opacity: 0; }\n  22.5% { transform: scale(0.3); opacity: 0; animation-timing-function: linear; }\n  22.525% { transform: scale(0.3); opacity: 0.8; animation-timing-function: ease-out; }\n  34.525% { transform: scale(1.7); opacity: 0; }\n  35% { transform: scale(1.7); opacity: 0; animation-timing-function: linear; }\n  35.025% { transform: scale(0.3); opacity: 0; }\n  100% { transform: scale(0.3); opacity: 0; }\n}\n.pop-ring2 {\n  left: 480px;\n  top: 24px;\n  animation: pop-ring2 4000ms linear infinite;\n}\n@keyframes pop-ring2 {\n  0% { transform: scale(0.3); opacity: 0; }\n  72.5% { transform: scale(0.3); opacity: 0; animation-timing-function: linear; }\n  72.525% { transform: scale(0.3); opacity: 0.8; animation-timing-function: ease-out; }\n  84.525% { transform: scale(1.7); opacity: 0; }\n  85% { transform: scale(1.7); opacity: 0; animation-timing-function: linear; }\n  85.025% { transform: scale(0.3); opacity: 0; }\n  100% { transform: scale(0.3); opacity: 0; }\n}\n@keyframes pop-cursor {\n  0% { transform: translate(232px, 196px) scale(1); }\n  6.25% { transform: translate(232px, 196px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  20% { transform: translate(476px, 20px) scale(1); }\n  22.5% { transform: translate(476px, 20px) scale(1); animation-timing-function: ease-out; }\n  24.75% { transform: translate(476px, 20px) scale(0.82); animation-timing-function: ease-out; }\n  28.25% { transform: translate(476px, 20px) scale(1); }\n  72.5% { transform: translate(476px, 20px) scale(1); animation-timing-function: ease-out; }\n  74.75% { transform: translate(476px, 20px) scale(0.82); animation-timing-function: ease-out; }\n  78.25% { transform: translate(476px, 20px) scale(1); }\n  82.5% { transform: translate(476px, 20px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  97.5% { transform: translate(232px, 196px) scale(1); }\n  100% { transform: translate(232px, 196px) scale(1); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .pop-cursor,\n  .pop-ring { animation: none; opacity: 0; }\n  .pop-menu { animation-name: pop-menu-still; }\n  @keyframes pop-menu-still {\n    0% { opacity: 0; }\n    22.5% { opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    27% { opacity: 1; }\n    72.5% { opacity: 1; animation-timing-function: ease-in; }\n    76.25% { opacity: 0; }\n    100% { opacity: 0; }\n  }\n}\n"
+}
