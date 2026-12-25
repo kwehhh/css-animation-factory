@@ -1,0 +1,128 @@
+{
+  "author": "UnfocusedDrive",
+  "title": "Rolling number",
+  "url": "https://design.nurvus.ai/",
+  "elements": [
+    {
+      "displayName": "window",
+      "classes": [
+        "roll-scene"
+      ],
+      "elements": [
+        {
+          "displayName": "top bar",
+          "classes": [
+            "roll-bar"
+          ]
+        },
+        {
+          "displayName": "count",
+          "classes": [
+            "roll-line"
+          ],
+          "elements": [
+            {
+              "displayName": "tens place (opens and closes)",
+              "classes": [
+                "roll-tens"
+              ],
+              "elements": [
+                {
+                  "displayName": "digit 1",
+                  "classes": [
+                    "roll-digit",
+                    "roll-d1"
+                  ]
+                }
+              ]
+            },
+            {
+              "displayName": "units place",
+              "classes": [
+                "roll-units"
+              ],
+              "elements": [
+                {
+                  "displayName": "digit 8",
+                  "classes": [
+                    "roll-digit",
+                    "roll-d8"
+                  ]
+                },
+                {
+                  "displayName": "digit 9",
+                  "classes": [
+                    "roll-digit",
+                    "roll-d9"
+                  ]
+                },
+                {
+                  "displayName": "digit 0",
+                  "classes": [
+                    "roll-digit",
+                    "roll-d0"
+                  ]
+                }
+              ]
+            },
+            {
+              "displayName": "word",
+              "classes": [
+                "roll-word"
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "One fewer",
+          "classes": [
+            "roll-btn",
+            "roll-less"
+          ]
+        },
+        {
+          "displayName": "One more",
+          "classes": [
+            "roll-btn",
+            "roll-more"
+          ]
+        },
+        {
+          "displayName": "click 1",
+          "classes": [
+            "roll-ring",
+            "roll-ring1"
+          ]
+        },
+        {
+          "displayName": "click 2",
+          "classes": [
+            "roll-ring",
+            "roll-ring2"
+          ]
+        },
+        {
+          "displayName": "click 3",
+          "classes": [
+            "roll-ring",
+            "roll-ring3"
+          ]
+        },
+        {
+          "displayName": "click 4",
+          "classes": [
+            "roll-ring",
+            "roll-ring4"
+          ]
+        },
+        {
+          "displayName": "pointer",
+          "classes": [
+            "roll-cursor"
+          ]
+        }
+      ]
+    }
+  ],
+  "css": "/* Rolling number (NURVUS: RollingNumber, and a Badge's count). Only the digits that changed roll, as on an odometer:\n   a higher value comes down from the top while the old digit leaves down; a lower one the other way.\n   From 9 to 10 the count gains a digit: that place opens over the same time, so the word beside it slides and does not jump.\n   300 ms, cubic-bezier(0.2, 0.8, 0.2, 1), the same for every count. Here: 8, 9, 10, 9, 8. One loop is 6.4 s.\n   Less motion asked for: the new value is simply there. */\n.roll-scene {\n  position: relative;\n  width: 512px;\n  height: 224px;\n  border-radius: 16px;\n  background: linear-gradient(160deg, #fff7f0, #fdf1f6 60%, #f6f1ff);\n  box-shadow: 0 12px 32px rgba(43, 27, 61, 0.22);\n  overflow: hidden;\n  font-size: 0;\n}\n.roll-bar {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 48px;\n  box-sizing: border-box;\n  border-bottom: 1px solid rgba(43, 27, 61, 0.1);\n  background: rgba(255, 255, 255, 0.6);\n}\n.roll-bar::before {\n  content: \"\";\n  position: absolute;\n  left: 16px;\n  top: 16px;\n  width: 96px;\n  height: 16px;\n  border-radius: 8px;\n  background: rgba(43, 27, 61, 0.14);\n}\n.roll-bar::after {\n  content: \"\";\n  position: absolute;\n  right: 16px;\n  top: 12px;\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n  background: linear-gradient(135deg, #ffb36b, #e0569b);\n}\n.roll-cursor {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 16px;\n  height: 22px;\n  z-index: 20;\n  filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));\n  animation: roll-cursor 6400ms linear infinite;\n}\n.roll-cursor::before {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  background: #2b1b3d;\n  clip-path: polygon(0 0, 0 78%, 24% 60%, 42% 100%, 58% 92%, 40% 54%, 72% 54%);\n}\n.roll-ring {\n  position: absolute;\n  width: 28px;\n  height: 28px;\n  margin: -14px 0 0 -14px;\n  border-radius: 50%;\n  border: 2px solid #e0569b;\n  box-sizing: border-box;\n  opacity: 0;\n  z-index: 19;\n  pointer-events: none;\n}\n.roll-line {\n  position: absolute;\n  left: 176px;\n  top: 72px;\n  height: 56px;\n  display: flex;\n}\n.roll-units {\n  position: relative;\n  width: 32px;\n  height: 56px;\n  overflow: hidden;\n  flex: none;\n}\n.roll-digit {\n  position: absolute;\n  right: 0;\n  top: 0;\n  width: 32px;\n  height: 56px;\n}\n.roll-digit::after {\n  display: block;\n  text-align: center;\n  font: 700 48px/56px Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #2b1b3d;\n}\n.roll-d8::after {\n  content: \"8\";\n}\n.roll-d9::after {\n  content: \"9\";\n}\n.roll-d0::after {\n  content: \"0\";\n}\n.roll-d1::after {\n  content: \"1\";\n}\n.roll-word {\n  margin-left: 12px;\n  padding-top: 24px;\n}\n.roll-word::after {\n  content: \"selected\";\n  font: 500 20px/24px Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  color: rgba(43, 27, 61, 0.7);\n  white-space: nowrap;\n}\n.roll-btn {\n  position: absolute;\n  top: 152px;\n  width: 104px;\n  height: 32px;\n  box-sizing: border-box;\n  border-radius: 8px;\n  border: 1px solid rgba(43, 27, 61, 0.16);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.roll-btn::after {\n  font: 600 13px/16px Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  color: #2b1b3d;\n  white-space: nowrap;\n}\n.roll-less::after {\n  content: \"One fewer\";\n}\n.roll-more::after {\n  content: \"One more\";\n}\n.roll-tens {\n  position: relative;\n  width: 0px;\n  height: 56px;\n  overflow: hidden;\n  flex: none;\n  animation: roll-tens 6400ms linear infinite;\n}\n@keyframes roll-tens {\n  0% { width: 0px; }\n  34.375% { width: 0px; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  39.0625% { width: 32px; }\n  59.375% { width: 32px; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  64.0625% { width: 0px; }\n  100% { width: 0px; }\n}\n.roll-d8 {\n  opacity: 1;\n  animation: roll-d8 6400ms linear infinite;\n}\n@keyframes roll-d8 {\n  0% { transform: translateY(0%); opacity: 1; }\n  15.625% { transform: translateY(0%); opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  20.3125% { transform: translateY(100%); opacity: 0; }\n  78.125% { transform: translateY(100%); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  82.8125% { transform: translateY(0%); opacity: 1; }\n  100% { transform: translateY(0%); opacity: 1; }\n}\n.roll-d9 {\n  opacity: 0;\n  animation: roll-d9 6400ms linear infinite;\n}\n@keyframes roll-d9 {\n  0% { transform: translateY(-100%); opacity: 0; }\n  15.625% { transform: translateY(-100%); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  20.3125% { transform: translateY(0%); opacity: 1; }\n  34.375% { transform: translateY(0%); opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  39.0625% { transform: translateY(100%); opacity: 0; }\n  59.375% { transform: translateY(100%); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  64.0625% { transform: translateY(0%); opacity: 1; }\n  78.125% { transform: translateY(0%); opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  82.8125% { transform: translateY(-100%); opacity: 0; }\n  100% { transform: translateY(-100%); opacity: 0; }\n}\n.roll-d0 {\n  opacity: 0;\n  animation: roll-d0 6400ms linear infinite;\n}\n@keyframes roll-d0 {\n  0% { transform: translateY(-100%); opacity: 0; }\n  34.375% { transform: translateY(-100%); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  39.0625% { transform: translateY(0%); opacity: 1; }\n  59.375% { transform: translateY(0%); opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  64.0625% { transform: translateY(-100%); opacity: 0; }\n  100% { transform: translateY(-100%); opacity: 0; }\n}\n.roll-d1 {\n  opacity: 0;\n  animation: roll-d1 6400ms linear infinite;\n}\n@keyframes roll-d1 {\n  0% { transform: translateY(-100%); opacity: 0; }\n  34.375% { transform: translateY(-100%); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  39.0625% { transform: translateY(0%); opacity: 1; }\n  59.375% { transform: translateY(0%); opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  64.0625% { transform: translateY(-100%); opacity: 0; }\n  100% { transform: translateY(-100%); opacity: 0; }\n}\n.roll-less {\n  left: 144px;\n  animation: roll-less 6400ms linear infinite;\n}\n@keyframes roll-less {\n  0% { background: #ffffff; }\n  59.375% { background: #ffffff; animation-timing-function: ease-out; }\n  60.78125% { background: #e6ddf3; animation-timing-function: ease-out; }\n  64.21875% { background: #ffffff; }\n  78.125% { background: #ffffff; animation-timing-function: ease-out; }\n  79.53125% { background: #e6ddf3; animation-timing-function: ease-out; }\n  82.96875% { background: #ffffff; }\n  100% { background: #ffffff; }\n}\n.roll-more {\n  left: 264px;\n  animation: roll-more 6400ms linear infinite;\n}\n@keyframes roll-more {\n  0% { background: #ffffff; }\n  15.625% { background: #ffffff; animation-timing-function: ease-out; }\n  17.03125% { background: #e6ddf3; animation-timing-function: ease-out; }\n  20.46875% { background: #ffffff; }\n  34.375% { background: #ffffff; animation-timing-function: ease-out; }\n  35.78125% { background: #e6ddf3; animation-timing-function: ease-out; }\n  39.21875% { background: #ffffff; }\n  100% { background: #ffffff; }\n}\n.roll-ring1 {\n  left: 316px;\n  top: 168px;\n  animation: roll-ring1 6400ms linear infinite;\n}\n@keyframes roll-ring1 {\n  0% { transform: scale(0.3); opacity: 0; }\n  15.625% { transform: scale(0.3); opacity: 0; animation-timing-function: linear; }\n  15.640625% { transform: scale(0.3); opacity: 0.8; animation-timing-function: ease-out; }\n  23.140625% { transform: scale(1.7); opacity: 0; }\n  23.4375% { transform: scale(1.7); opacity: 0; animation-timing-function: linear; }\n  23.453125% { transform: scale(0.3); opacity: 0; }\n  100% { transform: scale(0.3); opacity: 0; }\n}\n.roll-ring2 {\n  left: 316px;\n  top: 168px;\n  animation: roll-ring2 6400ms linear infinite;\n}\n@keyframes roll-ring2 {\n  0% { transform: scale(0.3); opacity: 0; }\n  34.375% { transform: scale(0.3); opacity: 0; animation-timing-function: linear; }\n  34.390625% { transform: scale(0.3); opacity: 0.8; animation-timing-function: ease-out; }\n  41.890625% { transform: scale(1.7); opacity: 0; }\n  42.1875% { transform: scale(1.7); opacity: 0; animation-timing-function: linear; }\n  42.203125% { transform: scale(0.3); opacity: 0; }\n  100% { transform: scale(0.3); opacity: 0; }\n}\n.roll-ring3 {\n  left: 196px;\n  top: 168px;\n  animation: roll-ring3 6400ms linear infinite;\n}\n@keyframes roll-ring3 {\n  0% { transform: scale(0.3); opacity: 0; }\n  59.375% { transform: scale(0.3); opacity: 0; animation-timing-function: linear; }\n  59.390625% { transform: scale(0.3); opacity: 0.8; animation-timing-function: ease-out; }\n  66.890625% { transform: scale(1.7); opacity: 0; }\n  67.1875% { transform: scale(1.7); opacity: 0; animation-timing-function: linear; }\n  67.203125% { transform: scale(0.3); opacity: 0; }\n  100% { transform: scale(0.3); opacity: 0; }\n}\n.roll-ring4 {\n  left: 196px;\n  top: 168px;\n  animation: roll-ring4 6400ms linear infinite;\n}\n@keyframes roll-ring4 {\n  0% { transform: scale(0.3); opacity: 0; }\n  78.125% { transform: scale(0.3); opacity: 0; animation-timing-function: linear; }\n  78.140625% { transform: scale(0.3); opacity: 0.8; animation-timing-function: ease-out; }\n  85.640625% { transform: scale(1.7); opacity: 0; }\n  85.9375% { transform: scale(1.7); opacity: 0; animation-timing-function: linear; }\n  85.953125% { transform: scale(0.3); opacity: 0; }\n  100% { transform: scale(0.3); opacity: 0; }\n}\n@keyframes roll-cursor {\n  0% { transform: translate(408px, 176px) scale(1); }\n  4.6875% { transform: translate(408px, 176px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  13.28125% { transform: translate(312px, 164px) scale(1); }\n  15.625% { transform: translate(312px, 164px) scale(1); animation-timing-function: ease-out; }\n  17.03125% { transform: translate(312px, 164px) scale(0.82); animation-timing-function: ease-out; }\n  19.21875% { transform: translate(312px, 164px) scale(1); }\n  34.375% { transform: translate(312px, 164px) scale(1); animation-timing-function: ease-out; }\n  35.78125% { transform: translate(312px, 164px) scale(0.82); animation-timing-function: ease-out; }\n  37.96875% { transform: translate(312px, 164px) scale(1); }\n  45.3125% { transform: translate(312px, 164px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  54.6875% { transform: translate(192px, 164px) scale(1); }\n  59.375% { transform: translate(192px, 164px) scale(1); animation-timing-function: ease-out; }\n  60.78125% { transform: translate(192px, 164px) scale(0.82); animation-timing-function: ease-out; }\n  62.96875% { transform: translate(192px, 164px) scale(1); }\n  78.125% { transform: translate(192px, 164px) scale(1); animation-timing-function: ease-out; }\n  79.53125% { transform: translate(192px, 164px) scale(0.82); animation-timing-function: ease-out; }\n  81.71875% { transform: translate(192px, 164px) scale(1); }\n  85.15625% { transform: translate(192px, 164px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  95.3125% { transform: translate(408px, 176px) scale(1); }\n  100% { transform: translate(408px, 176px) scale(1); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .roll-cursor,\n  .roll-ring { animation: none; opacity: 0; }\n  .roll-tens { animation-name: roll-tens-still; }\n  @keyframes roll-tens-still {\n    0% { width: 0px; }\n    34.375% { width: 0px; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    34.390625% { width: 32px; }\n    59.375% { width: 32px; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    59.390625% { width: 0px; }\n    100% { width: 0px; }\n  }\n  .roll-d8 { animation-name: roll-d8-still; }\n  @keyframes roll-d8-still {\n    0% { opacity: 1; }\n    15.625% { opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    15.640625% { opacity: 0; }\n    78.125% { opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    78.140625% { opacity: 1; }\n    100% { opacity: 1; }\n  }\n  .roll-d9 { animation-name: roll-d9-still; }\n  @keyframes roll-d9-still {\n    0% { opacity: 0; }\n    15.625% { opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    15.640625% { opacity: 1; }\n    34.375% { opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    34.390625% { opacity: 0; }\n    59.375% { opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    59.390625% { opacity: 1; }\n    78.125% { opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    78.140625% { opacity: 0; }\n    100% { opacity: 0; }\n  }\n  .roll-d0 { animation-name: roll-d0-still; }\n  @keyframes roll-d0-still {\n    0% { opacity: 0; }\n    34.375% { opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    34.390625% { opacity: 1; }\n    59.375% { opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    59.390625% { opacity: 0; }\n    100% { opacity: 0; }\n  }\n  .roll-d1 { animation-name: roll-d1-still; }\n  @keyframes roll-d1-still {\n    0% { opacity: 0; }\n    34.375% { opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    34.390625% { opacity: 1; }\n    59.375% { opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    59.390625% { opacity: 0; }\n    100% { opacity: 0; }\n  }\n}\n"
+}
