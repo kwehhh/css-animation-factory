@@ -1,0 +1,92 @@
+{
+  "author": "UnfocusedDrive",
+  "title": "Toast fades away",
+  "url": "https://design.nurvus.ai/",
+  "elements": [
+    {
+      "displayName": "window",
+      "classes": [
+        "leave-scene"
+      ],
+      "elements": [
+        {
+          "displayName": "top bar",
+          "classes": [
+            "leave-bar"
+          ]
+        },
+        {
+          "displayName": "field 1",
+          "classes": [
+            "leave-input",
+            "leave-in1"
+          ]
+        },
+        {
+          "displayName": "field 2",
+          "classes": [
+            "leave-input",
+            "leave-in2"
+          ]
+        },
+        {
+          "displayName": "Save",
+          "classes": [
+            "leave-save"
+          ]
+        },
+        {
+          "displayName": "toast (rises, stays, fades away)",
+          "classes": [
+            "leave-toast"
+          ],
+          "elements": [
+            {
+              "displayName": "check",
+              "tag": "svg",
+              "classes": [
+                "leave-check"
+              ],
+              "attributes": {
+                "viewBox": "0 0 16 16",
+                "width": "16",
+                "height": "16"
+              },
+              "elements": [
+                {
+                  "displayName": "check line",
+                  "tag": "path",
+                  "classes": [],
+                  "attributes": {
+                    "d": "M3 8.5l3.2 3.2L13 5"
+                  }
+                }
+              ]
+            },
+            {
+              "displayName": "words",
+              "tag": "span",
+              "classes": [
+                "leave-words"
+              ]
+            }
+          ]
+        },
+        {
+          "displayName": "click 1",
+          "classes": [
+            "leave-ring",
+            "leave-ring1"
+          ]
+        },
+        {
+          "displayName": "pointer",
+          "classes": [
+            "leave-cursor"
+          ]
+        }
+      ]
+    }
+  ],
+  "css": "/* Toast fades away (NURVUS: ToastHost). A message that has done its job does not vanish: it leaves the way it came.\n   It rises from below the foot of the screen (its own height and 24px more) as it fades in, stays to be read\n   (2 s here), then sinks back and fades out, so the eye sees it go and nothing blinks off the page.\n   In: 250 ms. Out: 250 ms. Both on cubic-bezier(0.2, 0.8, 0.2, 1), fast out with a gentle settle. One loop is 5 s.\n   Less motion asked for: it fades in place, without rising or sinking. */\n.leave-scene {\n  position: relative;\n  width: 512px;\n  height: 288px;\n  border-radius: 16px;\n  background: linear-gradient(160deg, #fff7f0, #fdf1f6 60%, #f6f1ff);\n  box-shadow: 0 12px 32px rgba(43, 27, 61, 0.22);\n  overflow: hidden;\n  font-size: 0;\n}\n.leave-bar {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 48px;\n  box-sizing: border-box;\n  border-bottom: 1px solid rgba(43, 27, 61, 0.1);\n  background: rgba(255, 255, 255, 0.6);\n}\n.leave-bar::before {\n  content: \"\";\n  position: absolute;\n  left: 16px;\n  top: 16px;\n  width: 96px;\n  height: 16px;\n  border-radius: 8px;\n  background: rgba(43, 27, 61, 0.14);\n}\n.leave-bar::after {\n  content: \"\";\n  position: absolute;\n  right: 16px;\n  top: 12px;\n  width: 24px;\n  height: 24px;\n  border-radius: 50%;\n  background: linear-gradient(135deg, #ffb36b, #e0569b);\n}\n.leave-cursor {\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 16px;\n  height: 22px;\n  z-index: 20;\n  filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.4));\n  animation: leave-cursor 5000ms linear infinite;\n}\n.leave-cursor::before {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  top: 0;\n  width: 100%;\n  height: 100%;\n  background: #2b1b3d;\n  clip-path: polygon(0 0, 0 78%, 24% 60%, 42% 100%, 58% 92%, 40% 54%, 72% 54%);\n}\n.leave-ring {\n  position: absolute;\n  width: 28px;\n  height: 28px;\n  margin: -14px 0 0 -14px;\n  border-radius: 50%;\n  border: 2px solid #e0569b;\n  box-sizing: border-box;\n  opacity: 0;\n  z-index: 19;\n  pointer-events: none;\n}\n.leave-input {\n  position: absolute;\n  left: 64px;\n  width: 384px;\n  height: 40px;\n  box-sizing: border-box;\n  border-radius: 8px;\n  border: 1px solid rgba(43, 27, 61, 0.2);\n  background: #ffffff;\n}\n.leave-input::after {\n  content: \"\";\n  position: absolute;\n  left: 12px;\n  top: 16px;\n  width: 40%;\n  height: 6px;\n  border-radius: 3px;\n  background: rgba(43, 27, 61, 0.3);\n}\n.leave-in1 {\n  top: 72px;\n}\n.leave-in2 {\n  top: 128px;\n}\n.leave-save::after {\n  content: \"Save\";\n  font: 600 13px/16px Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  color: #ffffff;\n}\n.leave-check {\n  flex: none;\n  fill: none;\n  stroke: #7be0ae;\n  stroke-width: 2;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n.leave-words::after {\n  content: \"Changes saved\";\n  font: 600 13px/16px Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif;\n  color: #ffffff;\n  white-space: nowrap;\n}\n.leave-save {\n  position: absolute;\n  left: 368px;\n  top: 184px;\n  width: 80px;\n  height: 32px;\n  border-radius: 8px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  animation: leave-save 5000ms linear infinite;\n}\n@keyframes leave-save {\n  0% { background: #6f4bd8; }\n  20% { background: #6f4bd8; animation-timing-function: ease-out; }\n  21.8% { background: #4f33a8; animation-timing-function: ease-out; }\n  26.2% { background: #6f4bd8; }\n  100% { background: #6f4bd8; }\n}\n.leave-toast {\n  position: absolute;\n  left: 136px;\n  top: 224px;\n  width: 240px;\n  height: 48px;\n  box-sizing: border-box;\n  padding: 0 16px;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  border-radius: 12px;\n  background: #2b1b3d;\n  box-shadow: 0 12px 32px rgba(30, 18, 44, 0.3);\n  z-index: 6;\n  opacity: 0;\n  animation: leave-toast 5000ms linear infinite;\n}\n@keyframes leave-toast {\n  0% { opacity: 0; transform: translateY(72px); }\n  20% { opacity: 0; transform: translateY(72px); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  25% { opacity: 1; transform: translateY(0px); }\n  65% { opacity: 1; transform: translateY(0px); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n  70% { opacity: 0; transform: translateY(72px); }\n  100% { opacity: 0; transform: translateY(72px); }\n}\n.leave-ring1 {\n  left: 408px;\n  top: 200px;\n  animation: leave-ring1 5000ms linear infinite;\n}\n@keyframes leave-ring1 {\n  0% { transform: scale(0.3); opacity: 0; }\n  20% { transform: scale(0.3); opacity: 0; animation-timing-function: linear; }\n  20.02% { transform: scale(0.3); opacity: 0.8; animation-timing-function: ease-out; }\n  29.62% { transform: scale(1.7); opacity: 0; }\n  30% { transform: scale(1.7); opacity: 0; animation-timing-function: linear; }\n  30.02% { transform: scale(0.3); opacity: 0; }\n  100% { transform: scale(0.3); opacity: 0; }\n}\n@keyframes leave-cursor {\n  0% { transform: translate(296px, 248px) scale(1); }\n  7% { transform: translate(296px, 248px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  18% { transform: translate(404px, 196px) scale(1); }\n  20% { transform: translate(404px, 196px) scale(1); animation-timing-function: ease-out; }\n  21.8% { transform: translate(404px, 196px) scale(0.82); animation-timing-function: ease-out; }\n  24.6% { transform: translate(404px, 196px) scale(1); }\n  30% { transform: translate(404px, 196px) scale(1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }\n  42% { transform: translate(296px, 248px) scale(1); }\n  100% { transform: translate(296px, 248px) scale(1); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .leave-cursor,\n  .leave-ring { animation: none; opacity: 0; }\n  .leave-toast { animation-name: leave-toast-still; }\n  @keyframes leave-toast-still {\n    0% { opacity: 0; }\n    20% { opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    25% { opacity: 1; }\n    65% { opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }\n    70% { opacity: 0; }\n    100% { opacity: 0; }\n  }\n}\n"
+}
